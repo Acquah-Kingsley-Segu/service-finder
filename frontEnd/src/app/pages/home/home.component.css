@@ -1,0 +1,179 @@
+.home {
+  height: 100vh;
+  width: 100vw;
+  background: #8a80db12;
+}
+
+.hero {
+  display: flex;
+}
+
+.hero .introText {
+  flex: 3;
+}
+
+.hero .introText h2 {
+  margin: 0px 0px -30px 80px;
+  font-size: 80px;
+  font-weight: 600;
+}
+
+.hero .introImg {
+  position: relative;
+  background-repeat: no-repeat;
+  background-size: contain;
+  flex: 3;
+}
+
+.heroImg {
+  width: 40%;
+  margin-left: 200px;
+}
+
+.shape {
+  position: absolute;
+  z-index: -45;
+  width: 1100px;
+  top: 0;
+  right: 0;
+}
+
+.finder {
+  padding: 0px 80px;
+  margin: 200px 0px 0px 0px;
+}
+
+.finderText h3 {
+  margin: 0px 20px 0px 0px;
+}
+
+.finder button {
+  margin-left: -50px;
+}
+
+.introDetails {
+  display: flex;
+  width: 750px;
+}
+
+.introDetails .introName {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #7d797930;
+  height: 100%;
+  padding-right: 40px;
+  position: relative;
+}
+
+introDetails h4 {
+  font-size: 5px;
+  height: 120px;
+}
+
+.introDetails .introExper .experOne {
+  border-right: 1px solid #7d797930;
+  height: 100%;
+}
+
+.introDetails .introExper h4 {
+  font-size: 14px;
+}
+.introDetails .introExper p {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media only screen and (max-width: 786px) {
+  .hero {
+    margin-top: 0px;
+    flex-direction: column;
+  }
+
+  .hero .introText h2 {
+    margin: 0px 0px -10px 30px;
+    font-size: 50px;
+    font-weight: 600;
+  }
+
+  .hero .introImg {
+    margin-top: 40px;
+  }
+
+  .heroImg {
+    width: 40%;
+    margin-left: 140px;
+  }
+
+  .shape {
+    position: absolute;
+    z-index: -45;
+    width: 600px;
+    top: 0;
+    right: 0;
+  }
+
+  .finder {
+    padding: 0px 30px;
+    margin: 100px 0px 0px 0px;
+  }
+
+  .finder input {
+    width: 250px;
+    font-size: 13px;
+  }
+
+  .finderText h3 {
+    margin: 0px 20px 0px 0px;
+  }
+
+  .introDetails h4 {
+    font-size: 15px;
+  }
+  .introDetails .introName p {
+    font-size: 15px;
+  }
+
+  .introDetails .introExper h4 {
+    font-size: 12px;
+  }
+  .introDetails .introExper p {
+    font-size: 11px;
+  }
+
+  .introDetails {
+    height: 150px;
+  }
+}
+
+@media only screen and (max-width: 1236px) {
+  .introDetails {
+    width: 500px;
+    height: 200px;
+  }
+}
+
+/* @media only screen and (max-width: 1000px){
+    .hero{
+    }
+    .hero .introText h2{
+        font-size:60px
+    }
+    .introDetails{
+        width:450px;
+    }
+
+
+    .introDetails .introExper h4{
+        font-size: 11px;
+    
+    }
+    .introDetails .introExper p{
+        font-size: 10px;  
+    }
+}
+
+@media only screen and (max-width: 1500px){
+    .introDetails{
+        width:550px;
+    }
+} */

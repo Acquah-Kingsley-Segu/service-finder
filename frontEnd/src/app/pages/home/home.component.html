@@ -1,0 +1,79 @@
+<section class="home">
+  <app-navbar></app-navbar>
+
+  <main class="hero pb-10">
+    <div class="introText">
+      <h2>The service that</h2>
+      <h2>makes your</h2>
+      <h2>guests <span class="text-primPurple">happy</span></h2>
+
+      <div class="finder">
+        <div class="finderText flex">
+          <h3 class="text-yellow text-sm">HIRE A PRO</h3>
+          <h3 class="text-sm">FIND CUSTOMERS</h3>
+        </div>
+        <div class="mt-[25px]">
+          <form [formGroup]="heroSearch" (submit)="onSearch()">
+            <input
+              class="p-7 rounded-[8px] w-[80%] h-[50px] outline-none"
+              type="text"
+              placeholder="What do you need help with?" formControlName="search"
+            />
+            <button
+              class="bg-primPurple w-[20%] h-[56px] rounded-[8px] py-2 text-sm font-normal text-white hover:bg-gray-50"
+            >
+              Join as a pro
+            </button>
+          </form>
+        </div>
+        <p class="mt-5">
+          Try searching for a
+          <span class="text-yellow"
+            >Plumber, Handyman, Electricitian or Landscaper</span
+          >
+          or <span class="text-yellow">Landscaper</span>
+        </p>
+      </div>
+    </div>
+    <div class="introImg">
+      <img class="heroImg" [src]="heroingImg" alt="" />
+      <img class="shape" [src]="shapeImg" alt="" />
+
+      <div
+        class="introDetails ms-[70px] bg-white rounded-l-[10px] h-[140px] absolute right-0"
+      >
+        <div class="introName p-[10px] w-[30%] ms-[10px] pt-7">
+          <h4 class="">Meredith Grey</h4>
+          <div class="flex mt-4">
+            <p class="text-yellow">4.5</p>
+            <img class="ms-1 w-15" [src]="ratingImg" alt="" />
+          </div>
+        </div>
+
+        <div class="introExper flex w-[70%]">
+          <div class="experOne flex-col w-full">
+            <div class="p-3 ps-7 border-b border-lightGrey">
+              <h4 class="text-grey">AREA OF EXPERTISE</h4>
+              <p>Interior Painter</p>
+            </div>
+            <div class="p-3 ps-7">
+              <h4 class="text-grey">WORKED WITH US FOR</h4>
+              <p>4 years</p>
+            </div>
+          </div>
+
+          <div class="experTwo flex-col w-full">
+            <div class="p-3 ps-7 border-b border-lightGrey">
+              <h4 class="text-grey">EXPERIENCE</h4>
+              <p>6 years</p>
+            </div>
+            <div class="p-3 ps-7">
+              <h4 class="text-grey">RECOMMENDATIONS</h4>
+              <p>+ 205</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>

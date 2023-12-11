@@ -1,0 +1,23 @@
+<nav class="navbar">
+  <div class="logo">
+    <a routerLink="/"><img [src]="mainLogo" alt="" /></a>
+  </div>
+  <div (click)="openNav()" class="menu mt-2">
+    <img class="w-[20px]" [src]="menuIcon" alt="" />
+  </div>
+  <div [class.navList]="navList" [class.close]="close">
+    <ul>
+      <button
+        class="bg-primPurple w-[120px] rounded-md py-2 text-sm font-normal text-white hover:bg-gray-50"
+      >
+        Join as a pro
+      </button>
+      <li class="text-sm font-normal cursor-pointer">
+        <a routerLink="/signin">Log in</a>
+      </li>
+      <li class="text-sm font-normal cursor-pointer">
+        <a routerLink="/signup">Sign up</a>
+      </li>
+    </ul>
+  </div>
+</nav>

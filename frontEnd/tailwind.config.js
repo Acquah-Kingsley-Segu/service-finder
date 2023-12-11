@@ -4,6 +4,27 @@ module.exports = {
     "./src/**/*.{html,ts}",
   ],
   theme: {
+    colors: {
+      transparent: 'transparent',
+      current: 'currentColor',
+      'white': '#ffffff',
+      'black': '#000000',
+      'primPurple': '#8A80DB',
+      'yellow': '#FFB84D',
+      'grey': '#7D7979',
+      'lightGrey': '#7D797930'
+      
+    },
+    screens: {
+      'tablet': '768px',
+      // => @media (min-width: 640px) { ... }
+
+      'laptop': '1024px',
+      // => @media (min-width: 1024px) { ... }
+
+      'desktop': '1280px',
+      // => @media (min-width: 1280px) { ... }
+    },
     extend: {},
   },
   plugins: [],

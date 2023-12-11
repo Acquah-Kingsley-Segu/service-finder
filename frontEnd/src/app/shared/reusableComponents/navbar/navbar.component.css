@@ -1,0 +1,74 @@
+.navbar{
+    padding: 35px 80px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.logo{
+    margin: 5px 0px;
+}
+.menu{
+    display: none;
+}
+
+navList{
+    right: -230px;
+}
+
+.navList ul{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+
+
+ul button{
+    margin: 0px 20px;
+}
+
+ul li{
+    margin: 5px 20px;
+}
+
+@media only screen and (max-width: 600px){
+    .navbar{
+        padding: 25px 30px;
+    }
+    .navList{
+        position: fixed;
+        top:80px;
+        right:20px;
+        width:250px;
+        height:400px;
+        border-radius:15px;
+        box-shadow: 10px 10px 10px 5px #8A80DB20;
+        background: #fff;
+        padding:15px;
+        z-index: 9;
+        transition: all 0.5s ease
+    }
+
+    .close{
+        right:-250px;
+    }
+
+    .navList ul{
+        display: flex;
+        flex-direction: column;
+
+    }
+
+    ul button{
+    margin: 0px 0px 5px 0px;
+    }
+
+    ul li{
+    margin: 8px 0px;
+    }
+
+    .menu{
+        display: block;
+    }
+}
+
+

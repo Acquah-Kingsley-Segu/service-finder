@@ -1,13 +1,12 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import {
   ReactiveFormsModule,
-  FormBuilder,
   FormGroup,
+  FormBuilder,
   Validators,
 } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-signup',
@@ -26,11 +25,11 @@ export class SignupComponent {
     'https://plagiarism-media.s3.eu-west-1.amazonaws.com/logo.png';
   signUpImg: string =
     'https://plagiarism-media.s3.eu-west-1.amazonaws.com/signup.png';
-
   // Getting form value and making them required
-  userDetailsOne: FormGroup;
+  userDetails: FormGroup;
   constructor(private _fb: FormBuilder, private toastr: ToastrService) {
-    this.userDetailsOne = this._fb.group({
+    this.userDetails = this._fb.group({});
+    this.userDetails = this._fb.group({
       fullName: [, Validators.required],
       phoneNumber: [, Validators.required],
       email: [, [Validators.email, Validators.required]],
@@ -55,18 +54,18 @@ export class SignupComponent {
 
   // Function for submitting form details
   submit() {
-    if (this.userDetailsOne.valid) {
+    if (this.userDetails.valid) {
       // Checking if password marches = true then data is been passed to the backend
       if (
-        this.userDetailsOne.value.password ==
-        this.userDetailsOne.value.confirmPassword
+        this.userDetails.value.password ==
+        this.userDetails.value.confirmPassword
       ) {
         this.toastr.success(
           'Thank you for registering. Kindly check your email for a link to verify your account.',
           'Verify your email'
         );
-        console.log(this.userDetailsOne.value);
-        this.userDetailsOne.reset();
+        console.log(this.userDetails.value);
+        this.userDetails.reset();
       } else {
         this.toastr.error('Check Your Password', 'Password does not march');
       }

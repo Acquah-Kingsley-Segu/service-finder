@@ -1,21 +1,10 @@
 import { Component } from '@angular/core';
 import { NavbarComponent } from '../../shared/reusableComponents/navbar/navbar.component';
-<<<<<<< HEAD
-=======
-import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
->>>>>>> main
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-<<<<<<< HEAD
-  imports: [NavbarComponent],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
-})
-export class HomeComponent {
-
-=======
   imports: [NavbarComponent, ReactiveFormsModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
@@ -46,5 +35,4 @@ export class HomeComponent {
       // this.heroSearch.reset();
     }
   }
->>>>>>> main
 }

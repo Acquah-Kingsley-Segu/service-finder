@@ -10,7 +10,7 @@
     <div class="signupInput w-[100%] flex-col p-[50px] lg:ps-[150px] md:w-1/2">
       <h2 class="text-[25px] md:text-[30px] font-semibold">Create Account</h2>
       <p class="text-grey">Get started with the best service provider</p>
-      <form class="mt-[30px]" [formGroup]="userDetailsOne" (submit)="submit()">
+      <form [formGroup]="userDetails" class="mt-[30px]">
         <div class="">
           <label
             class="block text-[13px] md:text-[14px] text-[neutral] pb-1"
@@ -24,10 +24,10 @@
             placeholder="Enter your full name"
             formControlName="fullName"
           />
-          @if(userDetailsOne.get("fullName")?.invalid &&
-          userDetailsOne.get("fullName")?.errors &&
-          (userDetailsOne.get("fullName")?.dirty ||
-          userDetailsOne.get("fullName")?.touched)){
+          @if(userDetails.get("fullName")?.invalid &&
+          userDetails.get("fullName")?.errors &&
+          (userDetails.get("fullName")?.dirty ||
+          userDetails.get("fullName")?.touched)){
           <p class="text-red text-[13px] ps-[10px] mt-1 bg-lightRed rounded-md">
             Your full name is required.
           </p>
@@ -48,10 +48,10 @@
             formControlName="phoneNumber"
           />
 
-          @if(userDetailsOne.get("phoneNumber")?.invalid &&
-          userDetailsOne.get("phoneNumber")?.errors &&
-          (userDetailsOne.get("phoneNumber")?.dirty ||
-          userDetailsOne.get("phoneNumber")?.touched)){
+          @if(userDetails.get("phoneNumber")?.invalid &&
+          userDetails.get("phoneNumber")?.errors &&
+          (userDetails.get("phoneNumber")?.dirty ||
+          userDetails.get("phoneNumber")?.touched)){
           <p class="text-red text-[13px] ps-[10px] mt-1 bg-lightRed rounded-md">
             Your Phone Number is required.
           </p>
@@ -72,10 +72,9 @@
             formControlName="email"
           />
 
-          @if(userDetailsOne.get("email")?.invalid &&
-          userDetailsOne.get("email")?.errors &&
-          (userDetailsOne.get("email")?.dirty ||
-          userDetailsOne.get("email")?.touched)){
+          @if(userDetails.get("email")?.invalid &&
+          userDetails.get("email")?.errors && (userDetails.get("email")?.dirty
+          || userDetails.get("email")?.touched)){
           <p class="text-red text-[13px] ps-[10px] mt-1 bg-lightRed rounded-md">
             Your email is required.
           </p>
@@ -94,10 +93,10 @@
             formControlName="password"
           />
 
-          @if(userDetailsOne.get("password")?.invalid &&
-          userDetailsOne.get("password")?.errors &&
-          (userDetailsOne.get("password")?.dirty ||
-          userDetailsOne.get("password")?.touched)){
+          @if(userDetails.get("password")?.invalid &&
+          userDetails.get("password")?.errors &&
+          (userDetails.get("password")?.dirty ||
+          userDetails.get("password")?.touched)){
           <p class="text-red text-[13px] ps-[10px] mt-1 bg-lightRed rounded-md">
             Your password is required.
           </p>
@@ -118,10 +117,10 @@
             placeholder="Confirm your password"
             formControlName="confirmPassword"
           />
-          @if(userDetailsOne.get("confirmPassword")?.invalid &&
-          userDetailsOne.get("confirmPassword")?.errors &&
-          (userDetailsOne.get("confirmPassword")?.dirty ||
-          userDetailsOne.get("confirmPassword")?.touched)){
+          @if(userDetails.get("confirmPassword")?.invalid &&
+          userDetails.get("confirmPassword")?.errors &&
+          (userDetails.get("confirmPassword")?.dirty ||
+          userDetails.get("confirmPassword")?.touched)){
           <p class="text-red text-[13px] ps-[10px] mt-1 bg-lightRed rounded-md">
             Confirm password is required.
           </p>
@@ -131,7 +130,7 @@
         <button
           class="w-full h-[40px] bg-primPurple rounded-[5px] text-[14px] md:text-[15px] font-medium text-white mt-5 p-1.5"
           type="submit"
-          [disabled]="userDetailsOne.invalid"
+          [disabled]="userDetails.invalid"
         >
           Create Account
         </button>

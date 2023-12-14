@@ -1,0 +1,145 @@
+package com.amalitech.SFNDR.entity;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * Entity class representing a user in the application.
+ */
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@Table(name = "_user")
+public class User implements UserDetails {
+
+    /**
+     * The unique identifier for the user.
+     */
+    @Id
+    @GeneratedValue
+    private Integer id;
+
+    /**
+     * The universally unique identifier (UUID) for the user.
+     */
+    private String uuid = UUID.randomUUID().toString();
+
+    /**
+     * The full name of the user.
+     */
+    @NotBlank(message = "Full name is mandatory")
+    @Size(min = 5, message = "Enter both first name and last name")
+    private String fullName;
+
+    /**
+     * The email address of the user.
+     */
+    @Email
+    @NotBlank(message = "Email is mandatory")
+    @Column(unique = true)
+    private String email;
+
+    /**
+     * The password of the user.
+     */
+    private String password;
+
+    /**
+     * The phone number of the user.
+     */
+    @NotBlank(message = "Phone number is mandatory")
+    @Column(unique = true)
+    private String phoneNumber;
+
+    /**
+     * The role of the user (e.g., USER or ADMIN).
+     */
+    @Enumerated(EnumType.STRING)
+    private Role role;
+
+    /**
+     * Returns the authorities (roles) granted to the user.
+     *
+     * @return A list of granted authorities
+     */
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority(role.name()));
+    }
+
+    /**
+     * Returns the password used to authenticate the user.
+     *
+     * @return The user's password
+     */
+    @Override
+    public String getPassword() {
+        return password;
+    }
+
+    /**
+     * Returns the username used to authenticate the user.
+     *
+     * @return The user's email address
+     */
+    @Override
+    public String getUsername() {
+        return email;
+    }
+
+    /**
+     * Indicates whether the user's account has expired.
+     *
+     * @return Always returns true (account never expires)
+     */
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    /**
+     * Indicates whether the user's account is locked.
+     *
+     * @return Always returns true (account never locked)
+     */
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    /**
+     * Indicates whether the user's credentials (password) have expired.
+     *
+     * @return Always returns true (credentials never expire)
+     */
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    /**
+     * Indicates whether the user is enabled or disabled.
+     *
+     * @return Always returns true (user is always enabled)
+     */
+    @Override
+    public boolean isEnabled() {
+        return true;
+    }
+}

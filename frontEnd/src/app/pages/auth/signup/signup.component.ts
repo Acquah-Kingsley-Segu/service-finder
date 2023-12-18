@@ -26,10 +26,10 @@ export class SignupComponent {
   signUpImg: string =
     'https://plagiarism-media.s3.eu-west-1.amazonaws.com/signup.png';
   // Getting form value and making them required
-  userDetails: FormGroup;
+  signUpDetails: FormGroup;
   constructor(private _fb: FormBuilder, private toastr: ToastrService) {
-    this.userDetails = this._fb.group({});
-    this.userDetails = this._fb.group({
+    this.signUpDetails = this._fb.group({});
+    this.signUpDetails = this._fb.group({
       fullName: [, Validators.required],
       phoneNumber: [, Validators.required],
       email: [, [Validators.email, Validators.required]],
@@ -53,19 +53,19 @@ export class SignupComponent {
   }
 
   // Function for submitting form details
-  submit() {
-    if (this.userDetails.valid) {
+  signUp() {
+    if (this.signUpDetails.valid) {
       // Checking if password marches = true then data is been passed to the backend
       if (
-        this.userDetails.value.password ==
-        this.userDetails.value.confirmPassword
+        this.signUpDetails.value.password ==
+        this.signUpDetails.value.confirmPassword
       ) {
         this.toastr.success(
           'Thank you for registering. Kindly check your email for a link to verify your account.',
           'Verify your email'
         );
-        console.log(this.userDetails.value);
-        this.userDetails.reset();
+        console.log(this.signUpDetails.value);
+        this.signUpDetails.reset();
       } else {
         this.toastr.error('Check Your Password', 'Password does not march');
       }

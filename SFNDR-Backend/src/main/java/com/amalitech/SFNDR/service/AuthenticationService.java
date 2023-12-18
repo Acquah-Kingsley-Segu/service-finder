@@ -3,6 +3,7 @@ package com.amalitech.SFNDR.service;
 import com.amalitech.SFNDR.config.JwtService;
 import com.amalitech.SFNDR.entity.Role;
 import com.amalitech.SFNDR.entity.User;
+import com.amalitech.SFNDR.payload.LoginRequest;
 import com.amalitech.SFNDR.payload.RegisterRequest;
 import com.amalitech.SFNDR.repository.UserRepository;
 import com.amalitech.SFNDR.dto.AuthenticationResponse;
@@ -12,9 +13,11 @@ import com.google.i18n.phonenumbers.Phonenumber;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
+import org.springframework.security.core.AuthenticationException;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -29,31 +32,68 @@ public class AuthenticationService {
     private final JwtService jwtService;
     private final PasswordEncoder passwordEncoder;
 
+    private final AuthenticationManager authenticationManager;
+
     /**
-     * Registers a new user and generates an authentication token.
-     *
-     * @param request The registration request containing user details
-     * @return AuthenticationResponse containing the generated authentication token
+     * Registers a new user and logs them into their account was successful
+     * @param request data containing user credentials to use for account creation
+     * @return a json web token after a successful authentication
      */
-    public AuthenticationResponse register(RegisterRequest request) {
-        try {
+    public AuthenticationResponse<Object> register(RegisterRequest request) {
+        try{
             validatePassword(request.getPassword());
             validatePhoneNumber(request.getPhoneNumber());
             var user = User.builder()
-                    .fullName(request.getFullName())
+                    .fullName(request
+                            .getFullName())
                     .email(request.getEmail())
-                    .password(passwordEncoder.encode(request.getPassword()))
-                    .role(Role.USER)
-                    .uuid(UUID.randomUUID().toString())
-                    .phoneNumber(request.getPhoneNumber())
-                    .build();
+                    .password(passwordEncoder
+                            .encode((request.getPassword())))
+                    .role(Role.USER).uuid(UUID.randomUUID().toString()).phoneNumber(request.getPhoneNumber()).build();
             repository.save(user);
             var jwtToken = jwtService.generateToken(user);
-            return AuthenticationResponse.builder().token(jwtToken).build();
-        } catch (DataIntegrityViolationException e) {
+            return AuthenticationResponse
+                    .builder()
+                    .status("Success")
+                    .data(jwtToken)
+                    .build();
+        } catch (DataIntegrityViolationException e){
             handleDataIntegrityViolationException(e);
-            throw e; // Re-throw the exception after handling specific cases
+            throw e;
         }
+
+    }
+
+    /**
+     * Authenticates a user is who they claim they are
+     * @param request credentials to use to log into ones account
+     * @return a json web token
+     */
+    public AuthenticationResponse<Object> authenticate(LoginRequest request) {
+    try{
+        authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(
+                        request.getEmail(),
+                        request.getPassword(),
+                        null
+                )
+        );
+    }catch (AuthenticationException exception){
+        return AuthenticationResponse
+                .builder()
+                .status("Error")
+                .data(exception.getMessage())
+                .build();
+    }
+
+        var user = repository.findByEmail(request.getEmail())
+                .orElseThrow();
+        var jwtToken = jwtService.generateToken(user);
+        return AuthenticationResponse
+                .builder()
+                .status("Success")
+                .data(jwtToken)
+                .build();
     }
 
     /**
@@ -90,9 +130,9 @@ public class AuthenticationService {
      * @param ex The DataIntegrityViolationException to handle
      */
     private void handleDataIntegrityViolationException(DataIntegrityViolationException ex) {
-        if (isConstraintViolationForField(ex, "phone_number")) {
+        if (isConstraintViolationForField(ex, "uk_buoitwamy4goeykc8n0r8b5jd")) {
             throw new IllegalArgumentException("Phone number is already registered. Please use a different phone number.");
-        } else if (isConstraintViolationForField(ex, "email")) {
+        } else if (isConstraintViolationForField(ex, "uk_k11y3pdtsrjgy8w9b6q4bjwrx")) {
             throw new IllegalArgumentException("Email address is already registered. Please use a different email address.");
         }
     }

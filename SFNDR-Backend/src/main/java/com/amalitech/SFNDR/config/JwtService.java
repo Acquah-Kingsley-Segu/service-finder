@@ -20,7 +20,7 @@ import java.util.function.Function;
 @Service
 public class JwtService {
     // The secret key used for signing and verifying JWTs
-    private static final String SECRET_KEY = System.getenv("SECRET_KEY");
+    private static final String SECRET_KEY = System.getenv("JWT_SECRET_KEY");
 
     /**
      * Extracts the username from a JWT token.
@@ -75,17 +75,41 @@ public class JwtService {
         return (username.equals(userDetails.getUsername())) &&!isTokenExpired(token);
     }
 
-    // Private helper methods
+    /**
+     * checks if JWT is expired
+     * @param token JWt to be checked
+     * @return JWT is expired ? True : False
+     */
     private boolean isTokenExpired(String token) {
         return extractExpiration(token).before(new Date());
     }
+
+    /**
+     * extracts expiration date claim registered in the payload section
+     * @param token token to extract username claim from
+     * @return username extracted
+     */
     private Date extractExpiration(String token){
         return extractClaim(token, Claims::getExpiration);
     }
+
+    /**
+     * extract claim based on {@link io.jsonwebtoken.Claims} function passed to it
+     * @param token JWt to extract claim from
+     * @param claimsResolves claim type function
+     * @return claim extracted
+     * @param <T> data type of claim extracted
+     */
     public <T> T extractClaim(String token, Function<Claims, T> claimsResolves){
         final Claims claims = extractAllClaims(token);
         return claimsResolves.apply(claims);
     }
+
+    /**
+     * extracts all claims from the JWT
+     * @param token JWT sent
+     * @return claims extracted
+     */
     private Claims extractAllClaims(String token){
         return Jwts
                 .parserBuilder()
@@ -95,6 +119,11 @@ public class JwtService {
 
     }
 
+    /**
+     * decodes secret key and hashes to make it suitable for the JWT token generation
+     * algorithm
+     * @return hashed secret key
+     */
     private Key getSignInKey() {
         byte[] keyBytes = Decoders.BASE64.decode(SECRET_KEY);
         return Keys.hmacShaKeyFor(keyBytes);

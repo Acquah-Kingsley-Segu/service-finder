@@ -14,13 +14,14 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 /**
- * Configuration class for customizing and providing security-related beans.
+ * Holds the application's manually defined beans
  */
 @Configuration
 @RequiredArgsConstructor
 public class ApplicationConfig {
 
     private final UserRepository repository;
+
     /**
      * Custom implementation of UserDetailsService.
      * Retrieves user details by email from the UserRepository.
@@ -31,6 +32,7 @@ public class ApplicationConfig {
     public UserDetailsService userDetailsService(){
         return username -> repository.findByEmail(username).orElseThrow(()-> new UsernameNotFoundException("User not found"));
     }
+
     /**
      * Configures and provides a custom AuthenticationProvider (DaoAuthenticationProvider).
      * Uses the custom UserDetailsService and a BCryptPasswordEncoder.
@@ -44,6 +46,7 @@ public class ApplicationConfig {
         authProvider.setPasswordEncoder(passwordEncoder());
         return authProvider;
     }
+
     /**
      * Configures and provides the AuthenticationManager using AuthenticationConfiguration.
      *
@@ -55,6 +58,7 @@ public class ApplicationConfig {
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception{
         return config.getAuthenticationManager();
     }
+
     /**
      * Provides a BCryptPasswordEncoder bean for password encoding.
      *
@@ -64,6 +68,4 @@ public class ApplicationConfig {
     public PasswordEncoder passwordEncoder(){
         return new BCryptPasswordEncoder();
     }
-
 }
-;

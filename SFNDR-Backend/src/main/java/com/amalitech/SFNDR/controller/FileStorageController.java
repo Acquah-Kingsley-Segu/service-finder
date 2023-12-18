@@ -15,7 +15,7 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 public class FileStorageController {
 
-    private FileStorageService StorageService;
+    private final FileStorageService StorageService;
 
     public FileStorageController(FileStorageService storageService) {
         StorageService = storageService;

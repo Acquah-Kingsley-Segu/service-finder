@@ -43,18 +43,15 @@ public class FileStorageServiceImpl implements FileStorageService {
      * @throws IOException If an error occurs during the file upload.
      */
     public ApiResponse<String> uploadFile(MultipartFile file) throws IOException {
-        try {
-            ImageValidation.validateImageFile(file);
+
+        if (ImageValidation.validateImageFile(file)) {
+
             s3Client.putObject(new PutObjectRequest(bucketName, file.getOriginalFilename(), file.getInputStream(), null));
             String fileUrl = s3Client.getUrl(bucketName, file.getOriginalFilename()).toString();
             System.out.println(fileUrl);
             return new ApiResponse<>("success", fileUrl);
-        } catch (FileHandlingException e) {
-            return new ApiResponse<>("error", "Error uploading image: " + e.getMessage());
-        } catch (AmazonServiceException e) {
-            return new ApiResponse<>("error", "Error uploading image: Uploading to AWS S3 Bucket failed");
-        } catch (IOException e) {
-            return new ApiResponse<>("error", "Error uploading image: " + e.getMessage());
+        } else {
+            throw new FileHandlingException("Error Uploading Image: Invalid Image");
         }
     }
 }

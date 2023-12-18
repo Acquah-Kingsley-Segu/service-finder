@@ -12,10 +12,8 @@ import lombok.NoArgsConstructor;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class AuthenticationResponse {
+public class AuthenticationResponse<T> {
 
-    /**
-     * The authentication token associated with the response.
-     */
-    private String token;
+    private String status;
+    private T data;
 }

@@ -1,38 +1,45 @@
 package com.amalitech.SFNDR.controller;
 
+import com.amalitech.SFNDR.payload.LoginRequest;
 import com.amalitech.SFNDR.payload.RegisterRequest;
 import com.amalitech.SFNDR.dto.AuthenticationResponse;
 import com.amalitech.SFNDR.service.AuthenticationService;
-import jakarta.validation.executable.ValidateOnExecution;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
- * Controller class for handling authentication-related endpoints.
+ * Controller class for managing account creation and authentication
  */
 @RestController
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
 public class AuthenticationController {
-    @Autowired
+
     private final AuthenticationService service;
 
+
     /**
-     * Handles the registration endpoint.
+     * Handles the registration endpoint
      *
-     * @param request The RegisterRequest containing registration information
-     * @return ResponseEntity containing the AuthenticationResponse
+     * @param request user details for account creation
+     * @return JWT generated for user
      */
     @PostMapping("/register")
-    @Validated
-    public ResponseEntity<AuthenticationResponse> register(
+    public ResponseEntity<AuthenticationResponse<Object>> register(
             @RequestBody RegisterRequest request
     ){
         return ResponseEntity.ok(service.register(request));
-    }}
+    }
+
+    /**
+     * account authentication and log in
+     * @param request login credentials
+     * @return JWT generated
+     */
+    @PostMapping("/login")
+    public ResponseEntity<AuthenticationResponse<Object>> authenticate(@RequestBody LoginRequest request)
+    {
+        return ResponseEntity.ok(service.authenticate(request));
+    }
+}

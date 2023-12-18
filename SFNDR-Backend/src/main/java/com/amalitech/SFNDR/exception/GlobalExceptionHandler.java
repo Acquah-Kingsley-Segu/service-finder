@@ -17,13 +17,11 @@ import java.io.IOException;
 /**
  * GlobalExceptionHandler is a controller advice class that handles exceptions
  * thrown during the processing of HTTP requests globally for the application.
-
  */
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
     /**
-
      * Handles validation exceptions resulting from method argument validation.
      *
      * @param ex The MethodArgumentNotValidException
@@ -65,8 +63,9 @@ public class GlobalExceptionHandler {
         Map<String, String> errors = new HashMap<>();
         errors.put("error", ex.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
+    }
 
-     * Handles runtime exceptions, including custom exceptions.
+    /** Handles runtime exceptions, including custom exceptions.
      *
      * @param ex The runtime exception to be handled.
      * @return ResponseEntity containing an error message and HTTP status.
@@ -75,11 +74,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleRuntimeException(RuntimeException ex) {
         if (ex instanceof FileHandlingException) {
             // Handle the custom exception and return an appropriate response
-            return new ResponseEntity<>(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
-        } else {
-            // Handle other runtime exceptions (e.g., unexpected issues)
-            return new ResponseEntity<>("Error uploading image: Internal Server Error", HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
         }
+        throw ex;
     }
 
     /**

@@ -23,10 +23,11 @@ public class ImageValidation {
      *@param file image file to be uploaded
      *@return true if file is valid
      */
-    public static void validateImageFile(MultipartFile file) {
+    public static boolean validateImageFile(MultipartFile file) {
         if (file.isEmpty() || file == null || file.getSize() > 2 * 1024 * 1024 || !file.getContentType().startsWith("image/") || !isAllowedImageExtension(file.getOriginalFilename())) {
-            throw new FileHandlingException("Invalid image file");
+            return false;
         }
+        return true;
     }
 
     /**

@@ -1,0 +1,17 @@
+<div class="border-t-4 border-lightPurple w-[95%] md:w-[100%]">
+  <div class="flex justify-between">
+    <h4 class="py-4 font-medium text-[18px]">{{ faqItem.faqTitle }}</h4>
+    <img
+      class="w-7 h-7 mt-4"
+      [src]="isFaqOpen ? open : close"
+      (click)="toggleFaq()"
+    />
+  </div>
+</div>
+<div
+  [class.open]="isOpen"
+  [class.close]="isClose"
+  class="w-[250px] md:w-[100%] lg:w-[450px] mb-3 text-grey"
+>
+  {{ faqItem.faqBody }}
+</div>

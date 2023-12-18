@@ -1,32 +1,45 @@
-<section class="home">
+<main class="h-screen">
   <app-navbar></app-navbar>
 
-  <main class="hero pb-10">
-    <div class="introText">
-      <h2>The service that</h2>
-      <h2>makes your</h2>
-      <h2>guests <span class="text-primPurple">happy</span></h2>
+  <!-- Hero Section -->
+  <section
+    class="hero w-full h-full flex flex-col md:flex-row md:justify-between"
+  >
+    <div
+      class="w-full md:w-3/5 lg:w-3/5 px-10 md:ps-[75px] xl:ps-[90px] md:pt-12 lg:mt-0 xl:mt-[0px]"
+    >
+      <h2
+        class="text-[40px] md:text-[50px] lg:text-[65px] xl:text-[90px] font-semibold leading-none"
+      >
+        The service that makes your guests
+        <span class="text-primPurple">happy</span>
+      </h2>
 
-      <div class="finder">
+      <div class="finder mt-5 md:mt-[100px] xl:mt-[150px] 2xl:mt-[180px]">
         <div class="finderText flex">
-          <h3 class="text-yellow text-sm">HIRE A PRO</h3>
-          <h3 class="text-sm">FIND CUSTOMERS</h3>
+          <h3 class="me-2 text-yellow text-[14px] md:text-[17px] font-medium">
+            HIRE A PRO
+          </h3>
+          <h3 class="ms-3 font-medium text-[14px] md:text-[17px]">
+            FIND CUSTOMERS
+          </h3>
         </div>
-        <div class="mt-[25px]">
+        <div class="mt-3">
           <form [formGroup]="heroSearch" (submit)="onSearch()">
             <input
-              class="p-7 rounded-[8px] w-[80%] h-[50px] outline-none"
+              class="p-3 md:p-5 text-[14px] md:text-[17px] w-[65%] rounded-l-[7px] border-y border-l border-lightPurple"
               type="text"
-              placeholder="What do you need help with?" formControlName="search"
+              placeholder="What do you need help with?"
+              formControlName="search"
             />
             <button
-              class="bg-primPurple w-[20%] h-[56px] rounded-[8px] py-2 text-sm font-normal text-white hover:bg-gray-50"
+              class="bg-primPurple w-[35%] p-3 md:p-5 md:text-[17px] rounded-[7px] text-white text-[14px]"
             >
-              Join as a pro
+              Search
             </button>
           </form>
         </div>
-        <p class="mt-5">
+        <p class="mt-3 text-[14px] md:text-[20px]">
           Try searching for a
           <span class="text-yellow"
             >Plumber, Handyman, Electricitian or Landscaper</span
@@ -35,44 +48,134 @@
         </p>
       </div>
     </div>
-    <div class="introImg">
-      <img class="heroImg" [src]="heroingImg" alt="" />
-      <img class="shape" [src]="shapeImg" alt="" />
+    <div class="introImg relative md:w-3/5 lg:w-3/5">
+      <img
+        class="heroImg w-[37%] md:w-[50%] xl:w-[42%] absolute right-16 md:right-28 xl:right-40 sm:top-7 md:top-[0px] lg:top-[-10px] xl:top-[-15px] 2xl:top-[-20px]"
+        [src]="heroingImg"
+        alt=""
+      />
+      <img
+        class="shape absolute right-0 top-12 -z-10 w-[90%] md:w-[100%] xl:top-20 xl:w-[85%]"
+        [src]="shapeImg"
+        alt=""
+      />
 
       <div
-        class="introDetails ms-[70px] bg-white rounded-l-[10px] h-[140px] absolute right-0"
+        class="introDetails flex items-center ms-[70px] bg-white rounded-l-[10px] w-[85%] h-[120px] md:h-[200px] top-[10rem] lg:h-[150px] 2xl:h-[180px] md:w-[95%] lg:w-[80%] md:top-40 lg:top-[30%] xl:top-[33%] absolute right-0 overflow-hidden"
       >
-        <div class="introName p-[10px] w-[30%] ms-[10px] pt-7">
-          <h4 class="">Meredith Grey</h4>
-          <div class="flex mt-4">
-            <p class="text-yellow">4.5</p>
-            <img class="ms-1 w-15" [src]="ratingImg" alt="" />
+        <div
+          class="introName p-[3px] pt-7 md:p-[10px] w-[25%] md:w-[30%] ms-[10px] md:pt-[50px] border-r border-lightGrey h-full"
+        >
+          <h4 class="text-[13px] md:text-[18px] font-medium">Meredith Grey</h4>
+          <div class="flex mt-2">
+            <p class="text-yellow text-[10px] md:text-[20px] mt-1.5">4.5</p>
+            <img
+              class="ms-1 mt-2.5 w-[70%] h-[85%] md:w-[50%] md:h-[75%]"
+              [src]="ratingImg"
+              alt=""
+            />
           </div>
         </div>
 
-        <div class="introExper flex w-[70%]">
+        <div class="introExper flex w-[70%] h-full">
           <div class="experOne flex-col w-full">
-            <div class="p-3 ps-7 border-b border-lightGrey">
-              <h4 class="text-grey">AREA OF EXPERTISE</h4>
-              <p>Interior Painter</p>
+            <div
+              class="p-1 md:p-3 md:ps-7 pt-4 md:pt-5 2xl:pt-10 border-b border-lightGrey"
+            >
+              <h4 class="text-grey text-[10px] md:text-[12px]">
+                AREA OF EXPERTISE
+              </h4>
+              <p class="font-medium text-[12px] md:text-[14px]">
+                Interior Painter
+              </p>
             </div>
-            <div class="p-3 ps-7">
-              <h4 class="text-grey">WORKED WITH US FOR</h4>
-              <p>4 years</p>
+            <div class="p-1 md:p-3 pt-4 md:ps-7">
+              <h4 class="text-grey text-[10px] md:text-[12px]">
+                WORKED WITH US FOR
+              </h4>
+              <p class="font-medium text-[12px] md:text-[14px]">4 years</p>
             </div>
           </div>
+
           <div class="experTwo flex-col w-full">
-            <div class="p-3 ps-7 border-b border-lightGrey">
-              <h4 class="text-grey">EXPERIENCE</h4>
-              <p>6 years</p>
+            <div
+              class="p-1 md:p-3 md:ps-7 pt-4 md:pt-5 2xl:pt-10 border-b border-lightGrey border-l"
+            >
+              <h4 class="text-grey text-[10px] md:text-[12px]">EXPERIENCE</h4>
+              <p class="font-medium text-[12px] md:text-[14px]">6 years</p>
             </div>
-            <div class="p-3 ps-7">
-              <h4 class="text-grey">RECOMMENDATIONS</h4>
-              <p>+ 205</p>
+            <div
+              class="p-1 md:p-3 pt-4 md:ps-7 border-l h-full border-l-lightGrey"
+            >
+              <h4 class="text-grey text-[10px] md:text-[12px]">
+                RECOMMENDATIONS
+              </h4>
+              <p class="font-medium text-[12px] md:text-[14px]">+ 205</p>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </main>
-</section>
+  </section>
+
+  <!-- Trending Services section -->
+  <section>
+    <h2
+      class="text-center font-bold text-[35px] mt-[80px] mb-[50px] text-lightBlack"
+    >
+      TRENDING SERVICES
+    </h2>
+    <div
+      class="ps-[40px] pe-[40px] md:ps-[70px] md:pe-[70px] xl:ps-[100px] xl:pe-[100px] pb-10"
+    >
+      <app-service-item></app-service-item>
+    </div>
+  </section>
+
+  <!-- FAQ section -->
+  <section
+    class="faq py-10 md:pb-20 flex flex-col items-center md:items-start md:flex-row mt-[120px]"
+  >
+    <div
+      class="max-w-[100%] pt-10 h-fit px-[20px] md:w-1/2 md:px-[20px] md:relative flex flex-col justify-center items-center"
+    >
+      <div
+        class="sm:max-w-[300px] min-h-[300px] md:min-h-[360px] md:top-10 max-h-[300px] hidden md:absolute md:right-20 lg:right-40 md:block sm:min-w-[300px] lg:w-[200px] md:h-[300px] bg-primPurple rounded-[10px] lg:ms-[65px] -z-10"
+      ></div>
+      <img
+        class="px-[20px] min-w-[280px] min-h-[300px] md:min-h-[380px] max-h-[300px] lg:max-h-[400px] max:w-[100%] md:max-w-[100%] md:h-[600px] rounded-md lg:ms-[70px] md:absolute md:top-[-80px] md:right-5 lg:right-10"
+        [src]="faqImg"
+        alt="faq image"
+      />
+    </div>
+    <div
+      class="w-[50%] md:w-[50%] md:p-[10px] flex flex-col justify-center items-center"
+    >
+      <h3
+        class="font-bold text-center text-[20px] my-[30px] pe-0 md:pe-[100px]"
+      >
+        Frequently Asked Questions
+      </h3>
+      <app-faq-item></app-faq-item>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="w-full py-[70px] md:px-[40px] xl:px-[190px] mt-[50px]">
+    <div class="text-center px-3">
+      <h2 class="font-bold text-[25px] md:text-[30px] text-lightBlack">
+        OUR CUSTOMER FEEDBACK
+      </h2>
+      <p class="text-[18px] text-grey">
+        Dont take our word for it. Trust our customers
+      </p>
+    </div>
+    <div
+      class="flex justify-center py-[50px] w-[100%] lg:w-[100%] overflow-hidden"
+    >
+      <app-carousel></app-carousel>
+    </div>
+  </section>
+
+  <section class="footer bg-primPurple w-full h-[400px]"></section>
+</main>

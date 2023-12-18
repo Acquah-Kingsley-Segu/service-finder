@@ -18,7 +18,7 @@ export class NavbarComponent {
 
   navList: boolean = true;
   close: boolean = true;
-
+  // Toggle function
   openNav() {
     this.close = !this.close;
   }

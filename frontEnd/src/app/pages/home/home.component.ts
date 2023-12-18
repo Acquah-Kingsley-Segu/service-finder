@@ -1,30 +1,44 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { NavbarComponent } from '../../shared/reusableComponents/navbar/navbar.component';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { ServiceItemComponent } from '../../shared/reusableComponents/service-item/service-item.component';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
+import { Images } from '../../core/models/classes/images';
+import { FaqItemComponent } from '../../shared/reusableComponents/faq-item/faq-item.component';
+import { Data } from '../../core/models/classes/data';
+import { CarouselComponent } from '../../shared/reusableComponents/carousel/carousel.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [NavbarComponent, ReactiveFormsModule],
+  imports: [
+    NavbarComponent,
+    ServiceItemComponent,
+    ReactiveFormsModule,
+    FaqItemComponent,
+    CarouselComponent,
+  ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
 export class HomeComponent {
   // Images used on the Home Page
-  mainLogo: String =
-    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/logo.png';
-  heroingImg: string =
-    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/heroImg.png';
-  shapeImg: string =
-    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/shape.png';
-  ratingImg: string =
-    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/rating.png';
+  mainLogo = this._images.mainLogo;
+  heroingImg = this._images.heroingImg;
+  shapeImg = this._images.shapeImg;
+  ratingImg = this._images.ratingImg;
+  faqImg = this._images.faqImg;
 
   // Getting form values
   heroSearch!: FormGroup;
-  constructor(private fb: FormBuilder) {
+
+  constructor(private fb: FormBuilder, private _images: Images) {
     this.heroSearch = this.fb.group({
-      search: '',
+      search: [''],
     });
   }
 
@@ -32,7 +46,6 @@ export class HomeComponent {
   onSearch() {
     if (this.heroSearch.valid) {
       // put login here
-      // this.heroSearch.reset();
     }
   }
 }

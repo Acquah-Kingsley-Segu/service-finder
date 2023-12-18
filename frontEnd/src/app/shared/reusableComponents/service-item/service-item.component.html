@@ -1,0 +1,19 @@
+<div class="flex flex-wrap justify-center w-full">
+  @for (item of serviceItem; track $index) {
+  <div
+    class="bg-ash w-[280px] md:w-[320px] h-[] md:h-[320px] rounded-md shadow-md ml-[30px] mb-[40px] mr-[30px]"
+  >
+    <div class="img h-[200px] bg-cover">
+      <img class="w-fit h-full object-fill" [src]="item.serviceImg" alt="" />
+    </div>
+    <div class="text p-6">
+      <h3 class="font-semibold text-[18px] md:text-[20px] text-lightBlack">
+        {{ item.serviceName }}
+      </h3>
+      <p class="text-[15px] md:text-[17px] text-grey">
+        {{ item.serviceRange }}
+      </p>
+    </div>
+  </div>
+  }
+</div>

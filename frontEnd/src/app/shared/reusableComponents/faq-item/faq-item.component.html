@@ -1,0 +1,5 @@
+<div class="min-w-[280px] lg:min-w-[450px] xl:min-w-[600px] pe-0 md:pe-[0px] lg:pe-[110px]">
+  @for (item of faqData; track $index) {
+  <app-each-faq-item [faqItem]="item"></app-each-faq-item>
+  }
+</div>

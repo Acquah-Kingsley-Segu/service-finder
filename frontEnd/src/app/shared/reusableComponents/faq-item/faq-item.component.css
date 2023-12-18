@@ -1,0 +1,7 @@
+.open {
+  transition: 0.5s ease-in-out all;
+  display: block;
+}
+.close {
+  display: none;
+}

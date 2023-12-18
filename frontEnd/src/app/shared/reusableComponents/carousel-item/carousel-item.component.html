@@ -1,0 +1,22 @@
+<div
+  class="carousel min-w-[300px] md:w-[320px] p-6 rounded-[5px] shadow-md mx-10"
+>
+  <div class="flex">
+    <div class="w-[80%]">
+      <img
+        class="w-[70px]"
+        src="{{ carouseltem.personImage }}"
+        alt="testimonial Images"
+      />
+      <h3 class="pt-2 font-medium">{{ carouseltem.personName }}</h3>
+    </div>
+    <div class="">
+      <img [src]="ratingImg" alt="" />
+    </div>
+  </div>
+  <div class="pt-2">
+    <p>
+      {{ carouseltem.testimonialBody }}
+    </p>
+  </div>
+</div>

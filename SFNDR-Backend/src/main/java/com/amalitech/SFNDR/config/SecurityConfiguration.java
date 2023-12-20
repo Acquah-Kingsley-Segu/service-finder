@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.event.AuthenticationSuccessEvent;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -38,6 +39,7 @@ public class SecurityConfiguration {
         http
 
                 .csrf(AbstractHttpConfigurer::disable)
+                .cors(Customizer.withDefaults())
                 .authorizeHttpRequests(authorizeHttpRequests ->
                         authorizeHttpRequests
                                 .requestMatchers("/api/v1/auth/**", "/api/v1/**").permitAll()
@@ -51,9 +53,7 @@ public class SecurityConfiguration {
 
     @Bean
     ApplicationListener<AuthenticationSuccessEvent> successLogger(){
-        return event -> {
-            System.out.println("User Logged in: " + event.getAuthentication().getName() + " " + event.getAuthentication().getDetails() + event.getAuthentication().getCredentials() + event.getAuthentication().getPrincipal());
-        };
+        return event -> System.out.println("User Logged in: " + event.getAuthentication().getName() + " " + event.getAuthentication().getDetails() + event.getAuthentication().getCredentials() + event.getAuthentication().getPrincipal());
     }
 
 }

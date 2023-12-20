@@ -14,6 +14,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class AuthenticationResponse<T> {
 
-    private String status;
+    private StatusResponse status;
     private T data;
+    private String token;
 }

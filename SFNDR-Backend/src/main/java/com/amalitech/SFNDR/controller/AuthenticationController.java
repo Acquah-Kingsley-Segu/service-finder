@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 /**
  * Controller class for managing account creation and authentication
  */
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
@@ -40,6 +41,6 @@ public class AuthenticationController {
     @PostMapping("/login")
     public ResponseEntity<AuthenticationResponse<Object>> authenticate(@RequestBody LoginRequest request)
     {
-        return ResponseEntity.ok(service.authenticate(request));
+        return service.authenticate(request);
     }
 }

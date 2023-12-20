@@ -1,18 +1,20 @@
 package com.amalitech.SFNDR.service;
 
 import com.amalitech.SFNDR.config.JwtService;
+import com.amalitech.SFNDR.dto.StatusResponse;
+import com.amalitech.SFNDR.dto.UserResponse;
 import com.amalitech.SFNDR.entity.Role;
 import com.amalitech.SFNDR.entity.User;
 import com.amalitech.SFNDR.payload.LoginRequest;
 import com.amalitech.SFNDR.payload.RegisterRequest;
 import com.amalitech.SFNDR.repository.UserRepository;
 import com.amalitech.SFNDR.dto.AuthenticationResponse;
-import com.google.i18n.phonenumbers.NumberParseException;
-import com.google.i18n.phonenumbers.PhoneNumberUtil;
-import com.google.i18n.phonenumbers.Phonenumber;
+import com.amalitech.SFNDR.util.GeneralSystemValidation;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -31,8 +33,8 @@ public class AuthenticationService {
     private final UserRepository repository;
     private final JwtService jwtService;
     private final PasswordEncoder passwordEncoder;
-
     private final AuthenticationManager authenticationManager;
+    private final GeneralSystemValidation authValidation;
 
     /**
      * Registers a new user and logs them into their account was successful
@@ -41,8 +43,10 @@ public class AuthenticationService {
      */
     public AuthenticationResponse<Object> register(RegisterRequest request) {
         try{
-            validatePassword(request.getPassword());
-            validatePhoneNumber(request.getPhoneNumber());
+            authValidation.validatePassword(request.getPassword());
+            authValidation.validatePhoneNumber(request.getPhoneNumber());
+            authValidation.validateEmail(request.getEmail());
+
             var user = User.builder()
                     .fullName(request
                             .getFullName())
@@ -51,11 +55,28 @@ public class AuthenticationService {
                             .encode((request.getPassword())))
                     .role(Role.USER).uuid(UUID.randomUUID().toString()).phoneNumber(request.getPhoneNumber()).build();
             repository.save(user);
+
             var jwtToken = jwtService.generateToken(user);
+
+            var statusResponse = StatusResponse
+                    .builder()
+                    .message("User was created successfully")
+                    .code(201)
+                    .build();
+
+            var userResponse = UserResponse
+                    .builder()
+                    .uuid(user.getUuid())
+                    .email(user.getEmail())
+                    .fullName(user.getFullName())
+                    .phoneNumber(user.getPhoneNumber())
+                    .build();
+
             return AuthenticationResponse
                     .builder()
-                    .status("Success")
-                    .data(jwtToken)
+                    .status(statusResponse)
+                    .data(userResponse)
+                    .token(jwtToken)
                     .build();
         } catch (DataIntegrityViolationException e){
             handleDataIntegrityViolationException(e);
@@ -69,59 +90,55 @@ public class AuthenticationService {
      * @param request credentials to use to log into ones account
      * @return a json web token
      */
-    public AuthenticationResponse<Object> authenticate(LoginRequest request) {
-    try{
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                        request.getEmail(),
-                        request.getPassword(),
-                        null
-                )
-        );
-    }catch (AuthenticationException exception){
-        return AuthenticationResponse
-                .builder()
-                .status("Error")
-                .data(exception.getMessage())
-                .build();
-    }
+    public ResponseEntity<AuthenticationResponse<Object>> authenticate(LoginRequest request) {
+        authValidation.validateEmail(request.getEmail());
+        try{
+            authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(
+                            request.getEmail(),
+                            request.getPassword(),
+                            null
+                    )
+            );
+        }catch (AuthenticationException exception){
+            var statusResponse = StatusResponse
+                    .builder()
+                    .code(401)
+                    .message("No user found")
+                    .build();
 
-        var user = repository.findByEmail(request.getEmail())
-                .orElseThrow();
-        var jwtToken = jwtService.generateToken(user);
-        return AuthenticationResponse
-                .builder()
-                .status("Success")
-                .data(jwtToken)
-                .build();
-    }
-
-    /**
-     * Validates the password complexity.
-     *
-     * @param password The password to validate
-     */
-    private void validatePassword(String password) {
-        if (password.length() < 8 || !password.matches("^(?=.*[0-9])(?=.*[a-zA-Z]).*$")) {
-            throw new IllegalArgumentException("Invalid password. Password must be at least 8 characters long and contain both letters and numbers.");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(AuthenticationResponse
+                    .builder()
+                    .status(statusResponse)
+                    .data(null)
+                    .build());
         }
-    }
 
-    /**
-     * Validates the format and validity of the phone number.
-     *
-     * @param phoneNumber The phone number to validate
-     */
-    private void validatePhoneNumber(String phoneNumber) {
-        PhoneNumberUtil phoneNumberUtil = PhoneNumberUtil.getInstance();
-        try {
-            Phonenumber.PhoneNumber parsedPhoneNumber = phoneNumberUtil.parse(phoneNumber, "GH");
-            if (!phoneNumberUtil.isValidNumber(parsedPhoneNumber)) {
-                throw new IllegalArgumentException("Invalid phone number.");
-            }
-        } catch (NumberParseException e) {
-            throw new IllegalArgumentException("Invalid phone number format.");
-        }
+            var user = repository.findByEmail(request.getEmail())
+                    .orElseThrow();
+
+            var jwtToken = jwtService.generateToken(user);
+
+            var statusResponse = StatusResponse
+                    .builder()
+                    .code(200)
+                    .message("Authenticated Successfully")
+                    .build();
+
+            var userResponse = UserResponse
+                    .builder()
+                    .uuid(user.getUuid())
+                    .fullName(user.getFullName())
+                    .phoneNumber(user.getPhoneNumber())
+                    .email(user.getEmail())
+                    .build();
+
+            return ResponseEntity.status(HttpStatus.OK).body(AuthenticationResponse
+                    .builder()
+                    .token(jwtToken)
+                    .status(statusResponse)
+                    .data(userResponse)
+                    .build());
     }
 
     /**

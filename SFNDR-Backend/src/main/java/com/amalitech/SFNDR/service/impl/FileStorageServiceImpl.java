@@ -2,12 +2,13 @@ package com.amalitech.SFNDR.service.impl;
 import com.amalitech.SFNDR.entity.ApiResponse;
 import com.amalitech.SFNDR.exception.FileHandlingException;
 import com.amalitech.SFNDR.service.FileStorageService;
-import com.amalitech.SFNDR.service.FileStorageService;
 import com.amalitech.SFNDR.util.ImageValidation;
 import com.amazonaws.AmazonServiceException;
 import com.amazonaws.services.s3.AmazonS3;
 import com.amazonaws.services.s3.model.PutObjectRequest;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -27,12 +28,9 @@ public class FileStorageServiceImpl implements FileStorageService {
     private AmazonS3 s3Client;
 
 
-
-
     public FileStorageServiceImpl(AmazonS3 s3Client) {
         this.s3Client = s3Client;
     }
-
 
 
     /**
@@ -42,16 +40,27 @@ public class FileStorageServiceImpl implements FileStorageService {
      * @return The URL of the uploaded image.
      * @throws IOException If an error occurs during the file upload.
      */
-    public ApiResponse<String> uploadFile(MultipartFile file) throws IOException {
+    public ResponseEntity<ApiResponse> uploadFile(MultipartFile file) throws IOException {
+        try {
 
-        if (ImageValidation.validateImageFile(file)) {
+            if (ImageValidation.validateImageFile(file)) {
 
-            s3Client.putObject(new PutObjectRequest(bucketName, file.getOriginalFilename(), file.getInputStream(), null));
-            String fileUrl = s3Client.getUrl(bucketName, file.getOriginalFilename()).toString();
-            System.out.println(fileUrl);
-            return new ApiResponse<>("success", fileUrl);
-        } else {
-            throw new FileHandlingException("Error Uploading Image: Invalid Image");
+                s3Client.putObject(new PutObjectRequest(bucketName, file.getOriginalFilename(), file.getInputStream(), null));
+                String fileUrl = s3Client.getUrl(bucketName, file.getOriginalFilename()).toString();
+
+                return ResponseEntity.status(HttpStatus.OK).body(new ApiResponse(200, fileUrl, "success"));
+
+            }else {
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ApiResponse(400,null, "Valid Image is required"));
+
+            }
+
+        } catch (FileHandlingException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ApiResponse(e.getStatus(),e.getMessage(),null));
+            }
+        catch (AmazonServiceException e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ApiResponse(e.getStatusCode(),e.getMessage(),e.getErrorCode()));
         }
+
     }
 }

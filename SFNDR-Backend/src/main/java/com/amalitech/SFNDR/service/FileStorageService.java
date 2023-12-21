@@ -1,6 +1,7 @@
 package com.amalitech.SFNDR.service;
 
 import com.amalitech.SFNDR.entity.ApiResponse;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -18,5 +19,5 @@ public interface FileStorageService {
      * @return A string representing the URL or identifier of the uploaded image file.
      * @throws IOException If an error occurs during the image file upload process.
      */
-    ApiResponse<String> uploadFile(MultipartFile file) throws IOException;
+    ResponseEntity<ApiResponse> uploadFile(MultipartFile file) throws IOException;
 }

@@ -29,10 +29,10 @@ public class FileStorageController {
      * @throws Exception If an error occurs during the upload process.
      */
     @PostMapping("/UploadImage")
-    public ResponseEntity<ApiResponse<String>>
+    public ResponseEntity<ApiResponse>
     UploadFile(@RequestBody MultipartFile file) throws Exception {
 
-        return ResponseEntity.ok(StorageService.uploadFile(file));
+        return StorageService.uploadFile(file);
 
     }
 }

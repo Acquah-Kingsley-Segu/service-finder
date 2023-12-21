@@ -7,6 +7,9 @@ import {
 } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
+import { AuthService } from '../../../core/services/auth.service';
+import { Images } from '../../../core/models/classes/images';
+import { Data } from '../../../core/models/classes/data';
 
 @Component({
   selector: 'app-signin',
@@ -16,17 +19,20 @@ import { ToastrService } from 'ngx-toastr';
   styleUrl: './signin.component.css',
 })
 export class SigninComponent {
-  googleImg: string =
-    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/google.png';
-  facabookImg: string =
-    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/facebook%20.png';
-  mainLogo: String =
-    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/logo.png';
-  signUpImg: string =
-    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/signup.png';
+  googleImg: string = this._image.googleImg;
+  facabookImg: string = this._image.facabookImg;
+  mainLogo: String = this._image.mainLogo;
+  signUpImg: string = this._image.signUpImg;
   // Getting form value and making them required
+
   signInDetails: FormGroup;
-  constructor(private _fb: FormBuilder, private toastr: ToastrService) {
+  constructor(
+    private _fb: FormBuilder,
+    private toastr: ToastrService,
+    private _authService: AuthService,
+    private _image: Images,
+    private _data: Data
+  ) {
     this.signInDetails = this._fb.group({
       email: [, [Validators.email, Validators.required]],
       password: [
@@ -41,12 +47,20 @@ export class SigninComponent {
   }
 
   // Function for submitting form details
-  signUp() {
+  signIn() {
     if (this.signInDetails.valid) {
-      this.toastr.success('You are welcome Back');
-      this.signInDetails.reset();
-    } else {
-      this.toastr.error('sorry');
+      this._authService.signin(this.signInDetails.value).subscribe({
+        next: (res) => {
+          if (res) {
+            this.toastr.success(this._data.welcomeBack);
+            sessionStorage.setItem('token', res.token);
+            this.signInDetails.reset();
+          }
+        },
+        error: (err) => {
+          this.toastr.error(err.error.error);
+        },
+      });
     }
   }
 }

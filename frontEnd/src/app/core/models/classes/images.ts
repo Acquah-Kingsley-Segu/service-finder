@@ -24,4 +24,13 @@ export class Images {
     'https://plagiarism-media.s3.eu-west-1.amazonaws.com/left%20arrow.png';
   rightArrow: string =
     'https://plagiarism-media.s3.eu-west-1.amazonaws.com/arrow%20right.png';
+
+  // Auth Images
+  googleImg: string =
+    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/google.png';
+  facabookImg: string =
+    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/facebook%20.png';
+
+  signUpImg: string =
+    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/signup.png';
 }

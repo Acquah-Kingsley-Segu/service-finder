@@ -94,4 +94,14 @@ export class Data {
         'Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet. Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.',
     },
   ];
+
+  // Error Messages
+  checkPassword: string = 'Check Your Password';
+  passwordNonMatch: string = ' Password does not march';
+
+  // Success Messages
+  welcomeBack: string = 'You are welcome Back';
+  thankYouCheckMail: string =
+    'Thank you for registering. Kindly check your email for a link to verify your account.';
+  verifyYourMail: string = 'Verify your email';
 }

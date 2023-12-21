@@ -28,7 +28,7 @@
           signUpDetails.get("fullName")?.errors &&
           (signUpDetails.get("fullName")?.dirty ||
           signUpDetails.get("fullName")?.touched)){
-          <p class="text-red text-[13px] ps-[10px] mt-1 bg-lightRed rounded-md">
+          <p class="text-red text-[13px] ps-[10px] mt-1">
             Your full name is required.
           </p>
           }
@@ -48,11 +48,11 @@
             formControlName="phoneNumber"
           />
 
-          @if(signUpDetails.get("fullName")?.invalid &&
-          signUpDetails.get("fullName")?.errors &&
-          (signUpDetails.get("fullName")?.dirty ||
-          signUpDetails.get("fullName")?.touched)){
-          <p class="text-red text-[13px] ps-[10px] mt-1 bg-lightRed rounded-md">
+          @if(signUpDetails.get("phoneNumber")?.invalid &&
+          signUpDetails.get("phoneNumber")?.errors &&
+          (signUpDetails.get("phoneNumber")?.dirty ||
+          signUpDetails.get("phoneNumber")?.touched)){
+          <p class="text-red text-[13px] ps-[10px] mt-1">
             Your Phone Number is required.
           </p>
           }
@@ -67,16 +67,17 @@
           <input
             class="w-full h-[35px] md:h-[40px] border border-lightBlack rounded-[5px] pb-1 ps-4 placeholder:text-[13px] md:placeholder:text-[14px]"
             type="text"
-            id="address"
+            id="email"
+            autocomplete="email"
             placeholder="Enter your email"
             formControlName="email"
           />
 
-          @if(signUpDetails.get("fullName")?.invalid &&
-          signUpDetails.get("fullName")?.errors &&
-          (signUpDetails.get("fullName")?.dirty ||
-          signUpDetails.get("fullName")?.touched)){
-          <p class="text-red text-[13px] ps-[10px] mt-1 bg-lightRed rounded-md">
+          @if(signUpDetails.get("email")?.invalid &&
+          signUpDetails.get("email")?.errors &&
+          (signUpDetails.get("email")?.dirty ||
+          signUpDetails.get("email")?.touched)){
+          <p class="text-red text-[13px] ps-[10px] mt-1">
             Your email is required.
           </p>
           }
@@ -94,14 +95,14 @@
             formControlName="password"
           />
 
-          @if(signUpDetails.get("fullName")?.invalid &&
-          signUpDetails.get("fullName")?.errors &&
-          (signUpDetails.get("fullName")?.dirty ||
-          signUpDetails.get("fullName")?.touched)){
-          <p class="text-red text-[13px] ps-[10px] mt-1 bg-lightRed rounded-md">
-            Your password is required.
+          @if(signUpDetails.get("password")?.invalid &&
+          signUpDetails.get("password")?.errors &&
+          (signUpDetails.get("password")?.dirty ||
+          signUpDetails.get("password")?.touched)){
+          <p class="text-red text-[13px] ps-[10px] mt-1">
+            Password must be at least 8 characters long and contain both letters
+            and numbers.
           </p>
-
           }
         </div>
 
@@ -118,12 +119,13 @@
             placeholder="Confirm your password"
             formControlName="confirmPassword"
           />
-          @if(signUpDetails.get("fullName")?.invalid &&
-          signUpDetails.get("fullName")?.errors &&
-          (signUpDetails.get("fullName")?.dirty ||
-          signUpDetails.get("fullName")?.touched)){
-          <p class="text-red text-[13px] ps-[10px] mt-1 bg-lightRed rounded-md">
-            Confirm password is required.
+          @if(signUpDetails.get("confirmPassword")?.invalid &&
+          signUpDetails.get("confirmPassword")?.errors &&
+          (signUpDetails.get("confirmPassword")?.dirty ||
+          signUpDetails.get("confirmPassword")?.touched)){
+          <p class="text-red text-[13px] ps-[10px] mt-1">
+            Password must be at least 8 characters long and contain both letters
+            and numbers.
           </p>
           }
         </div>

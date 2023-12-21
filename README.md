@@ -1,4 +1,17 @@
-# FrontEnd
+## Service Provider Finder
+This is a web application that allows users to find services offered online. The project is built using the Spring Framework and provides RESTful endpoints that can be consumed by the Angular front-end.
+
+## Getting Started
+To get started with this project, clone the repository and open the project in your favorite IDE or text editor. This project uses Maven and Node as the build tool, so make sure you have it installed on your system.
+
+## Prerequisites
+- Java 11 or higher
+- Maven
+- Node and npm
+- Typescript
+- Angular 17 CLI
+
+# FrontEnd || Services-Provider-finder
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.0.2.
 
@@ -25,3 +38,18 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+
+## Backend || Services-Provider-finder
+## SpringBoot App Configuration
+AWS Configuration
+- Bucket Name
+- Access Key
+- Secret Access KEy
+- AWS Region
+
+##DataBase Configuration
+- Postgress DB
+- DB Name
+- DB Password
+- DB Username
+

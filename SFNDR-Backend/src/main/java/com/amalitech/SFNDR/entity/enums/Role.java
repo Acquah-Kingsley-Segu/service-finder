@@ -1,4 +1,4 @@
-package com.amalitech.SFNDR.entity;
+package com.amalitech.SFNDR.entity.enums;
 
 /**
  * Enumeration representing user roles in the application.

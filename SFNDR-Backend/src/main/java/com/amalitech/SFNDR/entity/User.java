@@ -1,9 +1,9 @@
 package com.amalitech.SFNDR.entity;
 
+import com.amalitech.SFNDR.entity.enums.Role;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -38,6 +38,7 @@ public class User implements UserDetails {
     /**
      * The universally unique identifier (UUID) for the user.
      */
+    @Column(unique = true)
     private String uuid = UUID.randomUUID().toString();
 
     /**
@@ -73,6 +74,7 @@ public class User implements UserDetails {
     @Enumerated(EnumType.STRING)
     private Role role;
 
+
     /**
      * Returns the authorities (roles) granted to the user.
      *
@@ -100,7 +102,7 @@ public class User implements UserDetails {
      */
     @Override
     public String getUsername() {
-        return email;
+        return uuid;
     }
 
     /**

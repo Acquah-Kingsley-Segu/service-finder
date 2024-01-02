@@ -1,9 +1,9 @@
 package com.amalitech.SFNDR.service;
 
 import com.amalitech.SFNDR.config.JwtService;
+import com.amalitech.SFNDR.entity.enums.Role;
 import com.amalitech.SFNDR.dto.StatusResponse;
 import com.amalitech.SFNDR.dto.UserResponse;
-import com.amalitech.SFNDR.entity.Role;
 import com.amalitech.SFNDR.entity.User;
 import com.amalitech.SFNDR.payload.LoginRequest;
 import com.amalitech.SFNDR.payload.RegisterRequest;

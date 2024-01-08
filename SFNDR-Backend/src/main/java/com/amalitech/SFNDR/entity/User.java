@@ -5,10 +5,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -26,6 +23,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @Entity
 @Table(name = "_user")
+@ToString(exclude = "tokens")
 public class User implements UserDetails {
 
     /**
@@ -35,6 +33,9 @@ public class User implements UserDetails {
     @GeneratedValue
     private Integer id;
 
+
+    @OneToMany(mappedBy = "user")
+    private List<PasswordResetToken> tokens;
     /**
      * The universally unique identifier (UUID) for the user.
      */

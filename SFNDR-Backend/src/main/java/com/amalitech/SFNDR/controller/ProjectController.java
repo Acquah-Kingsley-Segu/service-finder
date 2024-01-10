@@ -1,6 +1,7 @@
 package com.amalitech.SFNDR.controller;
 
-import com.amalitech.SFNDR.dto.AuthenticationResponse;
+
+import com.amalitech.SFNDR.dto.Response;
 import com.amalitech.SFNDR.entity.enums.ProjectCategories;
 import com.amalitech.SFNDR.entity.enums.ProjectStatus;
 import com.amalitech.SFNDR.payload.ProjectCreateRequest;
@@ -24,7 +25,7 @@ public class ProjectController {
      * @return List of all application projects
      */
     @GetMapping("/admin")
-    public ResponseEntity<AuthenticationResponse<Object>> getAllProjects(){
+    public ResponseEntity<Response> getAllProjects(){
         return service.getAllProjects();
     }
 
@@ -38,7 +39,7 @@ public class ProjectController {
      * @return list of project(s)
      */
     @GetMapping("/search")
-    public ResponseEntity<AuthenticationResponse<Object>> searchProjects(@RequestBody ResourceRequest authCredentials,
+    public ResponseEntity<Response> searchProjects(@RequestBody ResourceRequest authCredentials,
                                                         @RequestParam(name = "user_id", required = false) String user_uuid,
                                                         @RequestParam(required = false) ProjectStatus status,
                                                         @RequestParam(required = false) ProjectCategories category,
@@ -53,7 +54,7 @@ public class ProjectController {
      * @return new project created
      */
     @PostMapping("/create")
-    public ResponseEntity<AuthenticationResponse<Object>> createProject(@RequestBody ProjectCreateRequest project){
+    public ResponseEntity<Response> createProject(@RequestBody ProjectCreateRequest project){
         return service.createProject(project);
     }
 
@@ -64,7 +65,7 @@ public class ProjectController {
      * @return an updated status project
      */
     @PutMapping("/update/status")
-    public ResponseEntity<AuthenticationResponse<Object>> updateProjectStatus(@RequestParam String uuid, @RequestParam ProjectStatus status){
+    public ResponseEntity<Response> updateProjectStatus(@RequestParam String uuid, @RequestParam ProjectStatus status){
         return service.updateProjectStatus(uuid, status);
     }
 
@@ -75,7 +76,7 @@ public class ProjectController {
      * @return updated archive status
      */
     @PutMapping("/archive")
-    public  ResponseEntity<AuthenticationResponse<Object>> archiveProject(@RequestParam String uuid,
+    public  ResponseEntity<Response> archiveProject(@RequestParam String uuid,
                                                                           @RequestParam Boolean archiveStatus){
         return service.archiveProject(uuid, archiveStatus);
     }

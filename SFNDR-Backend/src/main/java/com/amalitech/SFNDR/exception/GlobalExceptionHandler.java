@@ -1,6 +1,8 @@
 package com.amalitech.SFNDR.exception;
 
 
+import com.amalitech.SFNDR.dto.ErrorResponse;
+import com.amalitech.SFNDR.dto.Response;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.MalformedJwtException;
 import io.jsonwebtoken.security.SignatureException;
@@ -36,10 +38,12 @@ public class GlobalExceptionHandler {
      * @return ResponseEntity containing a map of field errors and their error messages
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, String>> handleValidationException(MethodArgumentNotValidException ex) {
+    public ResponseEntity<Response> handleValidationException(MethodArgumentNotValidException ex) {
         Map<String, String> errors = new HashMap<>();
         ex.getBindingResult().getFieldErrors().forEach(error -> errors.put(error.getField(), error.getDefaultMessage()));
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
+
+        ErrorResponse errorResponse = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), errors);
+        return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
     }
 
     /**
@@ -49,7 +53,7 @@ public class GlobalExceptionHandler {
      * @return ResponseEntity containing a map of property path and corresponding violation messages
      */
     @ExceptionHandler(ConstraintViolationException.class)
-    public ResponseEntity<Map<String, String>> handleConstraintViolationException(ConstraintViolationException ex) {
+    public ResponseEntity<Response> handleConstraintViolationException(ConstraintViolationException ex) {
         Map<String, String> errors = new HashMap<>();
         Set<ConstraintViolation<?>> violations = ex.getConstraintViolations();
 
@@ -57,7 +61,8 @@ public class GlobalExceptionHandler {
             errors.put(violation.getPropertyPath().toString(), violation.getMessage());
         }
 
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
+        ErrorResponse errorResponse = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), errors);
+        return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
     }
 
     /**
@@ -67,10 +72,12 @@ public class GlobalExceptionHandler {
      * @return ResponseEntity containing an error message
      */
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<Map<String, String>> handleIllegalArgumentException(IllegalArgumentException ex) {
+    public ResponseEntity<Response> handleIllegalArgumentException(IllegalArgumentException ex) {
         Map<String, String> errors = new HashMap<>();
         errors.put("error", ex.getMessage());
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
+
+        ErrorResponse errorResponse = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), errors);
+        return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
     }
 
     /** Handles runtime exceptions, including custom exceptions.
@@ -79,10 +86,12 @@ public class GlobalExceptionHandler {
      * @return ResponseEntity containing an error message and HTTP status.
      */
     @ExceptionHandler(RuntimeException.class)
-    public ResponseEntity<String> handleRuntimeException(RuntimeException ex) {
+    public ResponseEntity<Response> handleRuntimeException(RuntimeException ex) {
         if (ex instanceof FileHandlingException) {
             // Handle the custom exception and return an appropriate response
-            return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+
+            ErrorResponse errorResponse = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), ex.getMessage());
+            return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
         }
         throw ex;
     }
@@ -94,9 +103,11 @@ public class GlobalExceptionHandler {
      * @return ResponseEntity containing an error message and HTTP status.
      */
     @ExceptionHandler(IOException.class)
-    public ResponseEntity<String> handleIOException(IOException ex) {
+    public ResponseEntity<Response> handleIOException(IOException ex) {
         // Handle IOException (e.g., if there is an issue with the file)
-        return new ResponseEntity<>("Error uploading image: Check selected file", HttpStatus.BAD_REQUEST);
+
+        ErrorResponse errorResponse = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), "Error uploading image: Check selected file");
+        return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
 
     }
 
@@ -107,10 +118,12 @@ public class GlobalExceptionHandler {
      * @return ResponseEntity containing an error message and HTTP status.
      */
     @ExceptionHandler(MalformedJwtException.class)
-    public ResponseEntity<Map<String, String>> handleMalformedTokenFormat(MalformedJwtException exception){
+    public ResponseEntity<Response> handleMalformedTokenFormat(MalformedJwtException exception){
         Map<String, String> errors = new HashMap<>();
         errors.put("error", "Malformed JWT format");
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errors);
+
+        ErrorResponse errorResponse = new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), errors);
+        return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
     }
 
     /**
@@ -120,7 +133,7 @@ public class GlobalExceptionHandler {
      * @return ResponseEntity containing an error message and HTTP status.
      */
     @ExceptionHandler(ExpiredJwtException.class)
-    public ResponseEntity<Map<String, String>> handlesTokenExpiration(ExpiredJwtException exception){
+    public ResponseEntity<Response> handlesTokenExpiration(ExpiredJwtException exception){
         Map<String, String> errors = new HashMap<>();
 
         var message = exception.getMessage();
@@ -129,7 +142,8 @@ public class GlobalExceptionHandler {
 
         errors.put("error", "Token expired " + time + " hours ago.");
 
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errors);
+        ErrorResponse errorResponse = new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), errors);
+        return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
     }
 
     /**
@@ -139,10 +153,12 @@ public class GlobalExceptionHandler {
      * @return ResponseEntity containing an error message and HTTP status.
      */
     @ExceptionHandler(SignatureException.class)
-    public ResponseEntity<Map<String, String>> handlesInvalidTokenSignature(SignatureException exception){
+    public ResponseEntity<Response> handlesInvalidTokenSignature(SignatureException exception){
         Map<String, String> errors = new HashMap<>();
         errors.put("error", "JWT signature mismatch");
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errors);
+
+        ErrorResponse errorResponse = new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), errors);
+        return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
     }
 
     /**
@@ -152,10 +168,12 @@ public class GlobalExceptionHandler {
      * @return ResponseEntity containing an error message and HTTP status.
      */
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<Map<String, String>> handlesMissingRequestBodyArgument(HttpMessageNotReadableException exception){
+    public ResponseEntity<Response> handlesMissingRequestBodyArgument(HttpMessageNotReadableException exception){
         Map<String, String> errors = new HashMap<>();
         errors.put("error", "Request body was not passed");
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errors);
+
+        ErrorResponse errorResponse = new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), errors);
+        return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
     }
 
     /**
@@ -165,10 +183,12 @@ public class GlobalExceptionHandler {
      * @return ResponseEntity containing an error message and HTTP status.
      */
     @ExceptionHandler(EntityNotFoundException.class)
-    public ResponseEntity<Map<String, String>> handlesEntityNotFound(EntityNotFoundException exception){
+    public ResponseEntity<Response> handlesEntityNotFound(EntityNotFoundException exception){
         Map<String, String> errors = new HashMap<>();
         errors.put("error", exception.getMessage());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errors);
+
+        ErrorResponse errorResponse = new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), errors);
+        return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
     }
 
     /**
@@ -178,11 +198,13 @@ public class GlobalExceptionHandler {
      * @return ResponseEntity containing an error message and HTTP status.
      */
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
-    public ResponseEntity<Object> handlesMismatchArgumentType(MethodArgumentTypeMismatchException exception){
+    public ResponseEntity<Response> handlesMismatchArgumentType(MethodArgumentTypeMismatchException exception){
         Map<String, String> errors = new HashMap<>();
         var message = "(" + exception.getName() + ") query parameter has an invalid value";
         errors.put("error", message);
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
+
+        ErrorResponse errorResponse = new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), errors);
+        return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
     }
 
     /**
@@ -192,10 +214,12 @@ public class GlobalExceptionHandler {
      * @return ResponseEntity containing an error message and HTTP status.
      */
     @ExceptionHandler(MissingServletRequestParameterException.class)
-    public ResponseEntity<Object> handlesMissingRequiredParameter(MissingServletRequestParameterException exception){
+    public ResponseEntity<Response> handlesMissingRequiredParameter(MissingServletRequestParameterException exception){
         Map<String, String> errors = new HashMap<>();
         var message = "(" + exception.getParameterName() + ") query parameter has an invalid value";
         errors.put("error", message);
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
+
+        ErrorResponse errorResponse = new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), errors);
+        return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
     }
 }

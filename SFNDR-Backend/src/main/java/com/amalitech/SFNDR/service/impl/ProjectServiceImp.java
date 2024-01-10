@@ -1,8 +1,8 @@
 package com.amalitech.SFNDR.service.impl;
 
 import com.amalitech.SFNDR.config.JwtService;
-import com.amalitech.SFNDR.dto.AuthenticationResponse;
-import com.amalitech.SFNDR.dto.StatusResponse;
+import com.amalitech.SFNDR.dto.Response;
+import com.amalitech.SFNDR.dto.SuccessResponse;
 import com.amalitech.SFNDR.entity.Project;
 import com.amalitech.SFNDR.entity.User;
 import com.amalitech.SFNDR.entity.enums.ProjectCategories;
@@ -34,22 +34,12 @@ public class ProjectServiceImp implements ProjectService {
      * @return a list of all projects
      */
     @Override
-    public ResponseEntity<AuthenticationResponse<Object>> getAllProjects() {
+    public ResponseEntity<Response> getAllProjects() {
         List<Project> projects = projectRepository.findAll();
 
-        var status = StatusResponse
-                .builder()
-                .code(200)
-                .message(projects.size() + " project(s) queried.")
-                .build();
+        SuccessResponse responseBody = new SuccessResponse(HttpStatus.OK.value(), projects.size() + " project(s) queried.");
 
-        return ResponseEntity.status(HttpStatus.OK).body(
-                AuthenticationResponse
-                        .builder()
-                        .status(status)
-                        .data(projects)
-                        .build()
-        );
+        return ResponseEntity.status(responseBody.getStatus().getCode()).body(responseBody.buildResponseBody(projects));
     }
 
     /**
@@ -62,7 +52,7 @@ public class ProjectServiceImp implements ProjectService {
      * @return list of project(s)
      */
     @Override
-    public ResponseEntity<AuthenticationResponse<Object>> searchProjects(ResourceRequest authenticatedUser,
+    public ResponseEntity<Response> searchProjects(ResourceRequest authenticatedUser,
                                                                          String user_uuid,
                                                                          ProjectStatus status,
                                                                          ProjectCategories category,
@@ -79,19 +69,9 @@ public class ProjectServiceImp implements ProjectService {
 
         List<Project> projects = projectRepository.findByFilters(client, provider, status, category, archiveStatus);
 
-        var httpStatus = StatusResponse
-                .builder()
-                .code(200)
-                .message(projects.size() + " project(s) queried.")
-                .build();
+        SuccessResponse responseBody = new SuccessResponse(HttpStatus.OK.value(), projects.size() + " project(s) queried.");
 
-        return ResponseEntity.status(HttpStatus.OK).body(
-                AuthenticationResponse
-                        .builder()
-                        .status(httpStatus)
-                        .data(projects)
-                        .build()
-        );
+        return ResponseEntity.status(responseBody.getStatus().getCode()).body(responseBody.buildResponseBody(projects));
     }
 
     /**
@@ -100,7 +80,7 @@ public class ProjectServiceImp implements ProjectService {
      * @return new project created
      */
     @Override
-    public ResponseEntity<AuthenticationResponse<Object>> createProject(ProjectCreateRequest project) {
+    public ResponseEntity<Response> createProject(ProjectCreateRequest project) {
         User client = userRepository.findById(project.getClient()).orElseThrow(() -> new EntityNotFoundException("Client does not exist"));
         User provider = userRepository.findById(project.getProvider()).orElseThrow(() -> new EntityNotFoundException("Provider does not exist"));
 
@@ -113,17 +93,9 @@ public class ProjectServiceImp implements ProjectService {
                 .provider(provider)
                 .build());
 
-        var status = StatusResponse
-                .builder()
-                .code(201)
-                .message("Project was created successfully.")
-                .build();
+        SuccessResponse responseBody = new SuccessResponse(HttpStatus.CREATED.value(), "Project was created successfully.");
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(AuthenticationResponse
-                .builder()
-                .status(status)
-                .data(createdProject)
-                .build());
+        return ResponseEntity.status(responseBody.getStatus().getCode()).body(responseBody.buildResponseBody(createdProject));
     }
 
     /**
@@ -133,7 +105,7 @@ public class ProjectServiceImp implements ProjectService {
      * @return an updated status project
      */
     @Override
-    public ResponseEntity<AuthenticationResponse<Object>> updateProjectStatus(String uuid, ProjectStatus status) {
+    public ResponseEntity<Response> updateProjectStatus(String uuid, ProjectStatus status) {
         /* Todo 1: check if user is authenticated and authorized to make change */
 
 
@@ -151,17 +123,9 @@ public class ProjectServiceImp implements ProjectService {
         }
         projectRepository.save(project);
 
-        var httpStatus = StatusResponse
-                .builder()
-                .code(201)
-                .message("Project was created successfully.")
-                .build();
+        SuccessResponse responseBody = new SuccessResponse(HttpStatus.CREATED.value(), "Project was updated successfully.");
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(AuthenticationResponse
-                .builder()
-                .status(httpStatus)
-                .data(project)
-                .build());
+        return ResponseEntity.status(responseBody.getStatus().getCode()).body(responseBody.buildResponseBody(project));
     }
 
     /**
@@ -171,7 +135,7 @@ public class ProjectServiceImp implements ProjectService {
      * @return updated archive status
      */
     @Override
-    public ResponseEntity<AuthenticationResponse<Object>> archiveProject(String projectUuid, Boolean archiveStatus) {
+    public ResponseEntity<Response> archiveProject(String projectUuid, Boolean archiveStatus) {
         var project = projectRepository.findByUuid(projectUuid);
 
         if (project == null)
@@ -184,17 +148,8 @@ public class ProjectServiceImp implements ProjectService {
             throw new IllegalArgumentException("Project with status(" + project.getStatus() + ") can't be archived");
         }
 
+        SuccessResponse responseBody = new SuccessResponse(HttpStatus.CREATED.value(), "Project archive status was updated successfully.");
 
-        var httpStatus = StatusResponse
-                .builder()
-                .code(201)
-                .message("Project archive status was updated successfully.")
-                .build();
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(AuthenticationResponse
-                .builder()
-                .status(httpStatus)
-                .data(project)
-                .build());
+        return ResponseEntity.status(responseBody.getStatus().getCode()).body(responseBody.buildResponseBody(project));
     }
 }

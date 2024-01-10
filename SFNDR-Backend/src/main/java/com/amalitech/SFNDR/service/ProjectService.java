@@ -1,6 +1,6 @@
 package com.amalitech.SFNDR.service;
 
-import com.amalitech.SFNDR.dto.AuthenticationResponse;
+import com.amalitech.SFNDR.dto.Response;
 import com.amalitech.SFNDR.entity.enums.ProjectCategories;
 import com.amalitech.SFNDR.entity.enums.ProjectStatus;
 import com.amalitech.SFNDR.payload.ProjectCreateRequest;
@@ -16,7 +16,7 @@ public interface ProjectService {
      * get all projects on the system
      * @return a list of all projects
      */
-    ResponseEntity<AuthenticationResponse<Object>> getAllProjects();
+    ResponseEntity<Response> getAllProjects();
 
     /**
      * searches projects based on filters provided
@@ -27,7 +27,7 @@ public interface ProjectService {
      * @param archiveStatus archiving status of project
      * @return list of project(s)
      */
-    ResponseEntity<AuthenticationResponse<Object>> searchProjects(ResourceRequest authenticatedUser,
+    ResponseEntity<Response> searchProjects(ResourceRequest authenticatedUser,
                                                                   String user_uuid,
                                                                   ProjectStatus status,
                                                                   ProjectCategories category,
@@ -38,7 +38,7 @@ public interface ProjectService {
      * @param project details of project to be created
      * @return new project created
      */
-    ResponseEntity<AuthenticationResponse<Object>> createProject(ProjectCreateRequest project);
+    ResponseEntity<Response> createProject(ProjectCreateRequest project);
 
     /**
      * updates the status of a project
@@ -46,7 +46,7 @@ public interface ProjectService {
      * @param status status to set project to
      * @return an updated status project
      */
-    ResponseEntity<AuthenticationResponse<Object>> updateProjectStatus(String uuid, ProjectStatus status);
+    ResponseEntity<Response> updateProjectStatus(String uuid, ProjectStatus status);
 
     /**
      * archives an IN_PROGRESS project
@@ -54,5 +54,5 @@ public interface ProjectService {
      * @param archiveStatus status to set project archive to
      * @return updated archive status
      */
-    ResponseEntity<AuthenticationResponse<Object>> archiveProject(String projectUuid, Boolean archiveStatus);
+    ResponseEntity<Response> archiveProject(String projectUuid, Boolean archiveStatus);
 }

@@ -1,8 +1,8 @@
 package com.amalitech.SFNDR.controller;
 
+import com.amalitech.SFNDR.dto.Response;
 import com.amalitech.SFNDR.payload.LoginRequest;
 import com.amalitech.SFNDR.payload.RegisterRequest;
-import com.amalitech.SFNDR.dto.AuthenticationResponse;
 import com.amalitech.SFNDR.service.AuthenticationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -27,10 +27,10 @@ public class AuthenticationController {
      * @return JWT generated for user
      */
     @PostMapping("/register")
-    public ResponseEntity<AuthenticationResponse<Object>> register(
+    public ResponseEntity<Response> register(
             @RequestBody RegisterRequest request
     ){
-        return ResponseEntity.ok(service.register(request));
+        return service.register(request);
     }
 
     /**
@@ -39,7 +39,7 @@ public class AuthenticationController {
      * @return JWT generated
      */
     @PostMapping("/login")
-    public ResponseEntity<AuthenticationResponse<Object>> authenticate(@RequestBody LoginRequest request)
+    public ResponseEntity<Response> authenticate(@RequestBody LoginRequest request)
     {
         return service.authenticate(request);
     }

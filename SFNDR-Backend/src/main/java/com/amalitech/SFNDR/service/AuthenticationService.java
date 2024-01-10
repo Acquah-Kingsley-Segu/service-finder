@@ -1,14 +1,15 @@
 package com.amalitech.SFNDR.service;
 
 import com.amalitech.SFNDR.config.JwtService;
+import com.amalitech.SFNDR.dto.ErrorResponse;
+import com.amalitech.SFNDR.dto.Response;
+import com.amalitech.SFNDR.dto.SuccessResponse;
 import com.amalitech.SFNDR.entity.enums.Role;
-import com.amalitech.SFNDR.dto.StatusResponse;
 import com.amalitech.SFNDR.dto.UserResponse;
 import com.amalitech.SFNDR.entity.User;
 import com.amalitech.SFNDR.payload.LoginRequest;
 import com.amalitech.SFNDR.payload.RegisterRequest;
 import com.amalitech.SFNDR.repository.UserRepository;
-import com.amalitech.SFNDR.dto.AuthenticationResponse;
 import com.amalitech.SFNDR.util.GeneralSystemValidation;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.exception.ConstraintViolationException;
@@ -20,6 +21,9 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.security.core.AuthenticationException;
+
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -41,7 +45,7 @@ public class AuthenticationService {
      * @param request data containing user credentials to use for account creation
      * @return a json web token after a successful authentication
      */
-    public AuthenticationResponse<Object> register(RegisterRequest request) {
+    public ResponseEntity<Response> register(RegisterRequest request) {
         try{
             authValidation.validatePassword(request.getPassword());
             authValidation.validatePhoneNumber(request.getPhoneNumber());
@@ -58,11 +62,7 @@ public class AuthenticationService {
 
             var jwtToken = jwtService.generateToken(user);
 
-            var statusResponse = StatusResponse
-                    .builder()
-                    .message("User was created successfully")
-                    .code(201)
-                    .build();
+            SuccessResponse responseBody = new SuccessResponse(HttpStatus.CREATED.value(), "User was created successfully");
 
             var userResponse = UserResponse
                     .builder()
@@ -72,12 +72,11 @@ public class AuthenticationService {
                     .phoneNumber(user.getPhoneNumber())
                     .build();
 
-            return AuthenticationResponse
-                    .builder()
-                    .status(statusResponse)
-                    .data(userResponse)
-                    .token(jwtToken)
-                    .build();
+            Map<String, Object> data = new HashMap<>();
+            data.put("user", userResponse);
+            data.put("token", jwtToken);
+
+            return ResponseEntity.status(responseBody.getStatus().getCode()).body(responseBody.buildResponseBody(data));
         } catch (DataIntegrityViolationException e){
             handleDataIntegrityViolationException(e);
             throw e;
@@ -90,7 +89,7 @@ public class AuthenticationService {
      * @param request credentials to use to log into ones account
      * @return a json web token
      */
-    public ResponseEntity<AuthenticationResponse<Object>> authenticate(LoginRequest request) {
+    public ResponseEntity<Response> authenticate(LoginRequest request) {
         authValidation.validateEmail(request.getEmail());
         try{
             authenticationManager.authenticate(
@@ -101,17 +100,10 @@ public class AuthenticationService {
                     )
             );
         }catch (AuthenticationException exception){
-            var statusResponse = StatusResponse
-                    .builder()
-                    .code(401)
-                    .message("No user found")
-                    .build();
 
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(AuthenticationResponse
-                    .builder()
-                    .status(statusResponse)
-                    .data(null)
-                    .build());
+            ErrorResponse errorResponse = new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), "No user found");
+
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponse.displayError());
         }
 
             var user = repository.findByEmail(request.getEmail())
@@ -119,11 +111,7 @@ public class AuthenticationService {
 
             var jwtToken = jwtService.generateToken(user);
 
-            var statusResponse = StatusResponse
-                    .builder()
-                    .code(200)
-                    .message("Authenticated Successfully")
-                    .build();
+            SuccessResponse responseBody = new SuccessResponse(HttpStatus.OK.value(), "Authenticated Successfully");
 
             var userResponse = UserResponse
                     .builder()
@@ -133,12 +121,11 @@ public class AuthenticationService {
                     .email(user.getEmail())
                     .build();
 
-            return ResponseEntity.status(HttpStatus.OK).body(AuthenticationResponse
-                    .builder()
-                    .token(jwtToken)
-                    .status(statusResponse)
-                    .data(userResponse)
-                    .build());
+            Map<String, Object> data = new HashMap<>();
+            data.put("user", userResponse);
+            data.put("token", jwtToken);
+
+            return ResponseEntity.status(responseBody.getStatus().getCode()).body(responseBody.buildResponseBody(data));
     }
 
     /**

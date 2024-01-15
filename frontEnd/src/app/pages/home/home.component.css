@@ -1,4 +1,15 @@
 .hero,
-.faq{
+.faq {
   background: #8a80db12;
 }
+
+.pro {
+  display: none;
+  transition: all 0.3s ease;
+}
+
+.customer {
+  display: none;
+  transition: all 0.3s ease 2s;
+}
+

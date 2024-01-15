@@ -95,6 +95,7 @@ export class Data {
     },
   ];
 
+
   // Error Messages
   checkPassword: string = 'Check Your Password';
   passwordNonMatch: string = ' Password does not march';
@@ -104,4 +105,5 @@ export class Data {
   thankYouCheckMail: string =
     'Thank you for registering. Kindly check your email for a link to verify your account.';
   verifyYourMail: string = 'Verify your email';
+
 }

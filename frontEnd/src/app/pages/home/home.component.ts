@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { NavbarComponent } from '../../shared/reusableComponents/navbar/navbar.component';
 import { ServiceItemComponent } from '../../shared/reusableComponents/service-item/service-item.component';
 import {
@@ -32,6 +32,15 @@ export class HomeComponent {
   shapeImg = this._images.shapeImg;
   ratingImg = this._images.ratingImg;
   faqImg = this._images.faqImg;
+
+  // Toggling between Pro & Customer
+  onPro: boolean = false;
+  onCustomer: boolean = true;
+
+  onChange() {
+    this.onPro = !this.onPro;
+    this.onCustomer = !this.onCustomer;
+  }
 
   // Getting form values
   heroSearch!: FormGroup;

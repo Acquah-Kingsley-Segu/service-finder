@@ -4,6 +4,7 @@ import com.amalitech.SFNDR.config.JwtService;
 import com.amalitech.SFNDR.dto.ErrorResponse;
 import com.amalitech.SFNDR.dto.Response;
 import com.amalitech.SFNDR.dto.SuccessResponse;
+import com.amalitech.SFNDR.entity.UserAccount;
 import com.amalitech.SFNDR.entity.enums.Role;
 import com.amalitech.SFNDR.dto.UserResponse;
 import com.amalitech.SFNDR.entity.User;
@@ -22,6 +23,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.security.core.AuthenticationException;
 
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -57,7 +59,23 @@ public class AuthenticationService {
                     .email(request.getEmail())
                     .password(passwordEncoder
                             .encode((request.getPassword())))
-                    .role(Role.USER).uuid(UUID.randomUUID().toString()).phoneNumber(request.getPhoneNumber()).build();
+                    .role(Role.USER)
+                    .uuid(UUID.randomUUID().toString()).
+                    phoneNumber(request.getPhoneNumber())
+                    .createdAt(LocalDateTime.now())
+                    .build();
+
+            repository.save(user);
+
+
+            var userAccount = UserAccount.builder()
+                    .user(user)
+                    .isProvider(false)  // Set the appropriate value
+                    .IDVerified(false)  // Set the appropriate value
+                    .build();
+
+            user.setUserAccount(userAccount);
+
             repository.save(user);
 
             var jwtToken = jwtService.generateToken(user);

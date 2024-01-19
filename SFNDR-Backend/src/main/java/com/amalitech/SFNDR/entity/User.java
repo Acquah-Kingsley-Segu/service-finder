@@ -1,6 +1,7 @@
 package com.amalitech.SFNDR.entity;
 
 import com.amalitech.SFNDR.entity.enums.Role;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -10,6 +11,8 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
@@ -60,6 +63,7 @@ public class User implements UserDetails {
     /**
      * The password of the user.
      */
+    @JsonIgnore
     private String password;
 
     /**
@@ -75,10 +79,40 @@ public class User implements UserDetails {
     @Enumerated(EnumType.STRING)
     private Role role;
 
+    /**
+     * Indicates whether the user is enabled or disabled.
+     */
+    @Column( nullable = false)
+    private boolean verified;
+
+    /**
+     * Indicates whether the user's account is locked.
+     */
+    @Column(nullable = false)
+    private boolean accountLocked;
+
+    /**
+     * Timestamp indicating the creation date and time of the user account.
+     */
+    @Column(nullable = false)
+    private LocalDateTime createdAt;
+
+    /**
+     * Timestamp indicating the date and time of the user's last login.
+     */
+    @Column
+    private LocalDateTime lastLoginTime;
+
+    /**
+     * Represents a one-to-one relationship with the 'UserAccount' entity.
+     */
+    @JsonIgnore
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private UserAccount userAccount;
+
 
     /**
      * Returns the authorities (roles) granted to the user.
-     *
      * @return A list of granted authorities
      */
     @Override
@@ -88,7 +122,6 @@ public class User implements UserDetails {
 
     /**
      * Returns the password used to authenticate the user.
-     *
      * @return The user's password
      */
     @Override
@@ -98,7 +131,6 @@ public class User implements UserDetails {
 
     /**
      * Returns the username used to authenticate the user.
-     *
      * @return The user's email address
      */
     @Override
@@ -108,7 +140,6 @@ public class User implements UserDetails {
 
     /**
      * Indicates whether the user's account has expired.
-     *
      * @return Always returns true (account never expires)
      */
     @Override
@@ -118,18 +149,17 @@ public class User implements UserDetails {
 
     /**
      * Indicates whether the user's account is locked.
-     *
-     * @return Always returns true (account never locked)
+     * @return Always returns the value of the {@code isAccountNonLocked} field, representing
+     *         whether the user account is currently locked.
      */
     @Override
     public boolean isAccountNonLocked() {
-        return true;
+        return !accountLocked;
     }
 
     /**
-     * Indicates whether the user's credentials (password) have expired.
-     *
-     * @return Always returns true (credentials never expire)
+     * Indicates whether the credentials of the user account have expired.
+     * @return Always returns {@code true}
      */
     @Override
     public boolean isCredentialsNonExpired() {
@@ -138,11 +168,20 @@ public class User implements UserDetails {
 
     /**
      * Indicates whether the user is enabled or disabled.
-     *
-     * @return Always returns true (user is always enabled)
+     * @return Always returns the value of the {@code verified} field, representing the
+     *         enabled/disabled status of the user account.
      */
     @Override
     public boolean isEnabled() {
-        return true;
+        return verified;
     }
+
+    /**
+     * Returns the full name of the user.
+     * @return A string representing the full name of the user.
+     */
+    public String getName() {
+        return fullName;
+    }
+
 }

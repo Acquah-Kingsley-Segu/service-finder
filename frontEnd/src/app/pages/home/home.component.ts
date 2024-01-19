@@ -1,15 +1,13 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component} from '@angular/core';
 import { NavbarComponent } from '../../shared/reusableComponents/navbar/navbar.component';
 import { ServiceItemComponent } from '../../shared/reusableComponents/service-item/service-item.component';
 import {
   ReactiveFormsModule,
   FormBuilder,
   FormGroup,
-  Validators,
 } from '@angular/forms';
 import { Images } from '../../core/models/classes/images';
 import { FaqItemComponent } from '../../shared/reusableComponents/faq-item/faq-item.component';
-import { Data } from '../../core/models/classes/data';
 import { CarouselComponent } from '../../shared/reusableComponents/carousel/carousel.component';
 
 @Component({

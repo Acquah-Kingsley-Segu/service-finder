@@ -1,7 +1,15 @@
-export class URLS {
-  // Auth Urls
-  register: string =
-    'https://9941-197-159-140-9.ngrok-free.app/api/v1/auth/register';
+import { environment } from '../../../environments/environment';
 
-  login: string = 'https://9941-197-159-140-9.ngrok-free.app/api/v1/auth/login';
+export class URLS {
+  private api = environment.baseApiUrl;
+  // Auth Urls
+  register: string = `${this.api}/auth/register`;
+
+  login: string = `${this.api}/auth/login`;
+
+  verifyEmail: string = `${this.api}/users/forgot-password`;
+
+  verifyToken: string = `${this.api}/users/password-reset`;
+
+  resetPassword: string = `${this.api}/users/password-reset`;
 }

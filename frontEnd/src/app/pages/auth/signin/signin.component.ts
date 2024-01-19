@@ -23,8 +23,8 @@ export class SigninComponent {
   facabookImg: string = this._image.facabookImg;
   mainLogo: String = this._image.mainLogo;
   signUpImg: string = this._image.signUpImg;
-  // Getting form value and making them required
 
+  // Getting form value and making them required
   signInDetails: FormGroup;
   constructor(
     private _fb: FormBuilder,
@@ -52,13 +52,14 @@ export class SigninComponent {
       this._authService.signin(this.signInDetails.value).subscribe({
         next: (res) => {
           if (res) {
+            const token = res.response.data.token;
             this.toastr.success(this._data.welcomeBack);
-            sessionStorage.setItem('token', res.token);
+            sessionStorage.setItem('token', token);
             this.signInDetails.reset();
           }
         },
         error: (err) => {
-          this.toastr.error(err.error.error);
+          this.toastr.error(err.error.status.message);
         },
       });
     }

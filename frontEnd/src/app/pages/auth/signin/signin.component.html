@@ -7,7 +7,7 @@
     /></a>
   </div>
   <div class="signup w-full h-full mt-[10px] flex-col flex md:flex-row">
-    <div class="signupInput w-[100%] flex-col p-[50px] lg:ps-[150px] md:mt-24">
+    <div class="signupInput w-[100%] flex-col p-[50px] lg:ps-[150px]">
       <h2 class="text-[25px] md:text-[30px] font-semibold">Sign In</h2>
       <p class="text-grey">Sign in to the best service provider</p>
       <form [formGroup]="signInDetails" (submit)="signIn()" class="mt-[30px]">
@@ -69,6 +69,12 @@
         </button>
       </form>
 
+      <div class="">
+        <p class="text-right text-primPurple font-medium mt-2">
+          <a routerLink="/forgotpassword">Forgot Password?</a>
+        </p>
+      </div>
+
       <div class="socials grow-[]">
         <p class="text-center mt-5 text-lightBlack">or</p>
         <div
@@ -101,7 +107,7 @@
     </div>
 
     <div
-      class="signupImg w-full hidden md:block lg:ms-[100px] ls:ps-10 p-10 mt-[7rem]"
+      class="signupImg w-full hidden md:block lg:ms-[100px] ls:ps-10 p-10 mt-[2rem] md:mt-[7rem]"
     >
       <img class="mt-[10px] w-50%" [src]="signUpImg" alt="" />
     </div>

@@ -1,0 +1,47 @@
+<!-- <section class="min-w-screen min-h-screen">
+  <div
+    class="header w-full pt-6 ps-[50px] lg:ps-[150px] text-[20px] font-semibold"
+  >
+    <a routerLink="/"
+      ><img class="w-[180px] md:w-[250px]" [src]="mainLogo" alt=""
+    /></a>
+  </div>
+  <div class="w-full h-full">
+    @if (loading) {
+    <div class="flex justify-center items-center mt-5">
+      <div class="loader"></div>
+    </div>
+    }
+  </div>
+</section> -->
+
+<section class="min-w-screen min-h-screen">
+  <div
+    class="header w-full pt-6 ps-[50px] lg:ps-[150px] text-[20px] font-semibold"
+  >
+    <a routerLink="/"
+      ><img class="w-[180px] md:w-[250px]" [src]="mainLogo" alt=""
+    /></a>
+  </div>
+  <div class="w-full h-full flex-col flex md:flex-row">
+    <div class="w-[100%] align-middle p-[50px] lg:ps-[150px] mt-28 md:mt-44">
+      <h2 class="text-[25px] md:text-[30px] font-semibold">
+        Verifing Your Link
+      </h2>
+      <p class="text-grey">Kindly wait to be verified</p>
+
+      @if (loading) {
+      <div class="flex mt-6">
+        <div class="loader"></div>
+      </div>
+      <p class="text-grey ms-20 mt-2">Loading.......</p>
+      }
+    </div>
+
+    <div
+      class="signupImg w-full hidden md:block lg:ms-[100px] ls:ps-10 p-10 mt-[3rem]"
+    >
+      <img class="w-50%" [src]="signUpImg" alt="" />
+    </div>
+  </div>
+</section>

@@ -27,7 +27,6 @@ export class SignupComponent {
 
   // Getting form value and making them required
   signUpDetails: FormGroup;
-  password: any;
   constructor(
     private _fb: FormBuilder,
     private _authService: AuthService,
@@ -71,11 +70,12 @@ export class SignupComponent {
         this._authService.signUp(this.signUpDetails.value).subscribe({
           next: (res) => {
             if (res) {
+              const token = res.response.data.token;
               this.toastr.success(
                 this._data.thankYouCheckMail,
                 this._data.verifyYourMail
               );
-              sessionStorage.setItem('token', res.token);
+              sessionStorage.setItem('token', token);
               this._router.navigate(['/signin']);
               this.signUpDetails.reset();
             }

@@ -10,7 +10,7 @@ pipeline {
     stages {
         stage('Prepare to Deploy') {
             when {
-                branch 'testing'
+                branch 'main'
             }
             steps {
                 prepareToDeploy(s3FileName: s3FileName, appName: appName, bucketName: bucketName)
@@ -19,10 +19,21 @@ pipeline {
 
         stage('Deploy to Testing') {
             when {
-                branch 'testing'
+                branch 'main'
             }
             steps {
-                createDeployment(appName: appName, deploymentGroupName: deployGroup, bucketName: bucketName, s3FileName: s3FileName)
+                withAWS(region: 'eu-west-1',credentials: 'aws-cred') {
+                    script {
+                        sh """
+                            aws deploy create-deployment \
+                            --application-name ${appName} \
+                            --deployment-config-name CodeDeployDefault.OneAtATime \
+                            --deployment-group-name ${deployGroup} \
+                            --file-exists-behavior OVERWRITE \
+                            --s3-location bucket=${bucketName},bundleType=zip,key=${s3FileName}.zip
+                        """
+                    }
+                }
             }
         }
     }

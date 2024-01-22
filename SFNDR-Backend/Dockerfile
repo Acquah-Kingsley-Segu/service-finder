@@ -1,28 +1,22 @@
-# Use an official OpenJDK runtime as a parent image
-FROM openjdk:21-jdk-slim AS build
+# Use an official Maven as a parent imager
+FROM maven:3.9.0-eclipse-temurin-17 AS build
 
-# Set the working directory in the container
-WORKDIR /app
+# Create working directory
+WORKDIR /app/
 
-# Copy the Maven wrapper files and project files
-COPY .mvn mvnw ./
+# Copy from local to container
+COPY . /app/
 
-# Copy the project files into the container
-COPY pom.xml .
+# Build the project
+RUN mvn clean package -DskipTests
 
-# Grant maven wrapper executable privilages & Download and install any dependencies specified in pom.xml
-RUN chmod +x mvnw && ./mvnw dependency:go-offline
+# Use an official Java runtime as a parent image
+FROM eclipse-temurin:17-jdk
 
-# Copy the application source code into the container
-COPY src .
-
-# Build the application
-RUN ./mvnw package -DskipTests
-
-FROM openjdk:21-jdk-slim
-
-# Copy build artifact
+# Copy artifact from the build stage
 COPY --from=build app/target/SFNDR-0.0.1-SNAPSHOT.jar app.jar
 
+EXPOSE 8080
+
 # Specify the command to run on container start
-ENTRYPOINT ["java", "-jar", "/app.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar"]

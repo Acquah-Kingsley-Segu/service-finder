@@ -113,7 +113,6 @@ public class User implements UserDetails {
 
     /**
      * Returns the authorities (roles) granted to the user.
-     *
      * @return A list of granted authorities
      */
     @Override
@@ -123,7 +122,6 @@ public class User implements UserDetails {
 
     /**
      * Returns the password used to authenticate the user.
-     *
      * @return The user's password
      */
     @Override
@@ -133,7 +131,6 @@ public class User implements UserDetails {
 
     /**
      * Returns the username used to authenticate the user.
-     *
      * @return The user's email address
      */
     @Override
@@ -143,7 +140,6 @@ public class User implements UserDetails {
 
     /**
      * Indicates whether the user's account has expired.
-     *
      * @return Always returns true (account never expires)
      */
     @Override

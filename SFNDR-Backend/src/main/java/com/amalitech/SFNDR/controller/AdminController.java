@@ -90,16 +90,16 @@ public class AdminController {
 
         return ResponseEntity.notFound().build();
     }
-    @PatchMapping("/users/update/{userId}")
-    public ResponseEntity<UserDto> updateUser(@PathVariable Integer userId, @RequestBody UserDto updatedUser) {
-        UserDto user = adminService.updateUser(userId, updatedUser);
-
-        if (user != null) {
-            return new ResponseEntity<>(user, HttpStatus.OK);
-        } else {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-    }
+//    @PatchMapping("/users/update/{userId}")
+//    public ResponseEntity<UserDto> updateUser(@PathVariable Integer userId, @RequestBody UserDto updatedUser) {
+//        UserDto user = adminService.updateUser(userId, updatedUser);
+//
+//        if (user != null) {
+//            return new ResponseEntity<>(user, HttpStatus.OK);
+//        } else {
+//            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+//        }
+//    }
 
     @DeleteMapping("/users/{userId}")
     public ResponseEntity<Void> deleteUser(@PathVariable Integer userId) {

@@ -7,6 +7,7 @@ import lombok.*;
  */
 
 @Getter
+@NoArgsConstructor
 public abstract class Response {
     private Status status;
     private ResponseBody<Object> response;

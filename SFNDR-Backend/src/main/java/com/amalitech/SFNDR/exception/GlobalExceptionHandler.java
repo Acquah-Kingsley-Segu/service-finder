@@ -10,6 +10,7 @@ import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import java.util.HashMap;
 import java.util.Map;
@@ -87,13 +88,15 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<Response> handleRuntimeException(RuntimeException ex) {
+        ErrorResponse errorResponse;
         if (ex instanceof FileHandlingException) {
             // Handle the custom exception and return an appropriate response
 
-            ErrorResponse errorResponse = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), ex.getMessage());
+            errorResponse = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), ex.getMessage());
             return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
         }
-        throw ex;
+        errorResponse = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), ex.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
     }
 
     /**
@@ -167,14 +170,7 @@ public class GlobalExceptionHandler {
      * @param exception The HttpMessageNotReadableException to be handled.
      * @return ResponseEntity containing an error message and HTTP status.
      */
-    @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<Response> handlesMissingRequestBodyArgument(HttpMessageNotReadableException exception){
-        Map<String, String> errors = new HashMap<>();
-        errors.put("error", "Request body was not passed");
 
-        ErrorResponse errorResponse = new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), errors);
-        return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
-    }
 
     /**
      * Handles EntityNotFoundExceptions raised when jwt format is not valid.
@@ -221,5 +217,30 @@ public class GlobalExceptionHandler {
 
         ErrorResponse errorResponse = new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), errors);
         return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
+    }
+
+    /**
+     * Handles AccessDeniedExceptions raised when user is not permitted to access a resource.
+     *
+     * @param exception The AccessDeniedExceptions to be handled.
+     * @return ResponseEntity containing an error message and HTTP status.
+     */
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<Response> handleAccessDeniedException(AccessDeniedException exception){
+        ErrorResponse errorResponse = new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), exception.getMessage());
+        return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
+    }
+
+    /**
+     * Handles WorkingHourExceptions raised when the providers working hours is not found.
+     *
+     * @param ex The WorkingHourNotFoundException to be handled.
+     * @return ResponseEntity containing an error message and HTTP status.
+     */
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<String> handleWorkingHourNotFoundException(Exception ex) {
+        ErrorResponse errorResponse = new ErrorResponse(HttpStatus.NOT_FOUND.value(), ex.getMessage());
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+
     }
 }

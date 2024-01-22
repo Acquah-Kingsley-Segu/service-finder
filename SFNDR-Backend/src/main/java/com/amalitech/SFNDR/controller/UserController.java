@@ -1,15 +1,16 @@
 package com.amalitech.SFNDR.controller;
 
+import com.amalitech.SFNDR.dto.Response;
 import com.amalitech.SFNDR.entity.User;
-import com.amalitech.SFNDR.payload.ChangePasswordRequest;
-import com.amalitech.SFNDR.payload.ForgotPasswordRequest;
-import com.amalitech.SFNDR.payload.ResetPasswordRequest;
+import com.amalitech.SFNDR.payload.*;
 import com.amalitech.SFNDR.service.EmailService;
+import com.amalitech.SFNDR.service.UserAccountService;
 import com.amalitech.SFNDR.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.IOException;
 import java.security.Principal;
 
 /**
@@ -23,6 +24,7 @@ import java.security.Principal;
 @RequestMapping("/api/v1/users")
 @RequiredArgsConstructor
 public class UserController {
+    private final UserAccountService userAccountService;
 
     /**
      * The UserService dependency for managing user-related operations.
@@ -104,6 +106,11 @@ public class UserController {
         } catch (IllegalArgumentException | IllegalStateException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
+    }
+
+    @PostMapping("/create/pro")
+    public ResponseEntity<Response> createProAccount(@RequestParam String accountUuid, @ModelAttribute ProviderCreationRequest providerDetails) throws IOException {
+        return userAccountService.registerAsPro(accountUuid, providerDetails);
     }
 
 }

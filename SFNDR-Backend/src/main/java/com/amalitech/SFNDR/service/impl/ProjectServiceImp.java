@@ -64,9 +64,6 @@ public class ProjectServiceImp implements ProjectService {
         var client = userRepository.findByUuid(authenticatedUserUuid);
         User provider = userRepository.findByUuid(user_uuid);
 
-        if (user_uuid != null && provider == null)
-            throw new EntityNotFoundException("Provider with id(" + user_uuid + ") is not found.");
-
         List<Project> projects = projectRepository.findByFilters(client, provider, status, category, archiveStatus);
 
         SuccessResponse responseBody = new SuccessResponse(HttpStatus.OK.value(), projects.size() + " project(s) queried.");
@@ -152,4 +149,5 @@ public class ProjectServiceImp implements ProjectService {
 
         return ResponseEntity.status(responseBody.getStatus().getCode()).body(responseBody.buildResponseBody(project));
     }
+
 }

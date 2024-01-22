@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
  * Controller class for project related actions
  */
 @RestController
-@RequestMapping("api/v1/projects")
+@RequestMapping("api/v1/client/projects")
 @RequiredArgsConstructor
 public class ProjectController {
     private final ProjectService service;

@@ -1,6 +1,21 @@
 package com.amalitech.SFNDR.service;
 
 import com.amalitech.SFNDR.dto.UserDto;
+import com.amalitech.SFNDR.dto.Response;
+import com.amalitech.SFNDR.dto.SuccessResponse;
+import com.amalitech.SFNDR.entity.Provider;
+import com.amalitech.SFNDR.entity.User;
+import com.amalitech.SFNDR.entity.enums.ProjectCategories;
+import com.amalitech.SFNDR.entity.enums.ProviderStatus;
+import com.amalitech.SFNDR.mapper.UserMapper;
+import com.amalitech.SFNDR.repository.ProviderRepository;
+import com.amalitech.SFNDR.repository.ProviderServiceRepository;
+import com.amalitech.SFNDR.repository.UserRepository;
+import jakarta.persistence.EntityNotFoundException;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
 import com.amalitech.SFNDR.entity.User;
 import com.amalitech.SFNDR.mapper.UserMapper;
 import com.amalitech.SFNDR.repository.UserRepository;
@@ -19,6 +34,9 @@ public class AdminService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final ProviderRepository providerRepository;
+    private final ProviderServiceRepository serviceRepository;
+    private final EmailService emailService;
 
     /**
      * Deletes a user with the specified ID.
@@ -157,5 +175,139 @@ public class AdminService {
      */
     public List<User> getNonSuspendedUsers() {
         return userRepository.findByAccountLockedFalse();
+    }
+
+    /**
+     * Retrieves list of all active, inactive, and pending pro applications
+     *
+     * @return Provider Profiles
+     */
+    public ResponseEntity<Response> getAllProviders() {
+        List<Provider> proAccounts = providerRepository.findAll();
+
+        SuccessResponse responseBody = new SuccessResponse(HttpStatus.OK.value(), proAccounts.size() + " account(s) queried");
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(responseBody.buildResponseBody(proAccounts));
+    }
+
+    /**
+     * Search for specific pros by name, business name, or service category
+     *
+     * @param name fullname of provider
+     * @param businessName name of provider's registered business
+     * @param category service provider renders
+     *
+     * @return a provider profile or list of provider profiles
+     */
+    public ResponseEntity<Response> searchForPros(String businessName, ProjectCategories category, String name) {
+
+        List<Provider> providers = serviceRepository.findByFilters(name, businessName, category);
+        SuccessResponse responseBody = new SuccessResponse(HttpStatus.OK.value(), providers.size() + " providers queried");
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(responseBody.buildResponseBody(providers));
+    }
+
+    /**
+     * search provider(S) based on the application status
+     *
+     * @param value {@link com.amalitech.SFNDR.entity.enums.ProviderStatus} type to search status with
+     *
+     * @return a provider profile or provider profiles
+     */
+    public ResponseEntity<Response> getProsByStatus(ProviderStatus value) {
+        List<Provider> providers = providerRepository.findByStatus(value);
+
+        SuccessResponse response = new SuccessResponse(HttpStatus.OK.value(), providers.size() + " provider(s) queried");
+
+        return  ResponseEntity.status(HttpStatus.OK)
+                .body(response.buildResponseBody(providers));
+    }
+
+    /**
+     * retrieves a provider profile for review by admin
+     *
+     * @param providerUuid provider profile to review
+     *
+     * @return a provider profile to be reviewed
+     */
+    public ResponseEntity<Response> reviewProApplication(String providerUuid) {
+        Provider provider = providerRepository.findByUuid(providerUuid).orElseThrow(() -> new EntityNotFoundException("Provider with uuid(" +
+                providerUuid + ") does not exist"));
+
+        if (provider.getStatus() != ProviderStatus.UNDER_REVIEW)
+            throw new IllegalArgumentException("Provider with uuid(" +
+                    providerUuid + ") has status of " + provider.getStatus() + " instead");
+
+        SuccessResponse response = new SuccessResponse(HttpStatus.OK.value(), "Application info queried successfully");
+
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(response.buildResponseBody(provider));
+    }
+
+    /**
+     * Sets the status of a provider profile as decided by an admin after review
+     * Sends an email to provider after decision taken by admin has been set on application
+     *
+     * @param providerUuid provider profile admin wants or is reviewing
+     * @param status decision admin has taken after reviewing a provider profile
+     *
+     * @return success message
+     */
+    public ResponseEntity<Response> setProReviewApplicationStatus(String providerUuid, Boolean status) {
+        Provider provider = providerRepository.findByUuid(providerUuid).orElseThrow(() -> new EntityNotFoundException("Provider with uuid(" +
+                providerUuid + ") does not exist"));
+        String emailHeader = "Header of Email";
+        String emailBody;
+
+        if (status){
+            emailBody = "Application Approved Body";
+            provider.setStatus(ProviderStatus.APPROVED);
+            providerRepository.save(provider);
+        }
+        else {
+            emailBody = "Application Rejected Body";
+            provider.setStatus(ProviderStatus.REJECTED);
+            providerRepository.save(provider);
+        }
+
+        emailService.sendMail(null, provider.getAccount().getUser().getEmail(), null, emailHeader, emailBody);
+        SuccessResponse response = new SuccessResponse(HttpStatus.OK.value(), "Operation successful. Mail sent to party involved.");
+
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(response.buildResponseBody(null));
+    }
+
+    /**
+     * Allows admin suspend an approved provider profile
+     *
+     * @param providerUuid provider profile to suspend
+     *
+     * @exception EntityNotFoundException if uuid provided does not identify with a provider
+     * @exception IllegalArgumentException if provider has a non-approved application status
+     *
+     * @return a success response
+     */
+    public ResponseEntity<Response> suspendPro(String providerUuid) {
+        Provider provider = providerRepository.findByUuid(providerUuid).orElseThrow(() -> new EntityNotFoundException("Provider with uuid(" +
+                providerUuid + ") does not exist"));
+
+        if (provider.getStatus() == ProviderStatus.APPROVED){
+            String emailHeader = "Header of Email";
+            String emailBody = "Provider Profile Suspended Body";
+            provider.setStatus(ProviderStatus.SUSPENDED);
+            providerRepository.save(provider);
+
+            emailService.sendMail(null, provider.getAccount().getUser().getEmail(), null, emailHeader, emailBody);
+        }else
+            throw new IllegalArgumentException("Provider with a non-approved application status can not be suspended");
+
+        SuccessResponse response = new SuccessResponse(HttpStatus.OK.value(), "Operation successful. Mail sent to party involved.");
+
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(response.buildResponseBody( null));
     }
 }

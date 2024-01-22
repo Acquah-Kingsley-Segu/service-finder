@@ -1,6 +1,8 @@
 package com.amalitech.SFNDR.service;
 
 import com.amalitech.SFNDR.dto.MailResponse;
+import com.amalitech.SFNDR.entity.Project;
+import com.amalitech.SFNDR.entity.Provider;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -20,4 +22,5 @@ public interface EmailService {
      */
     ResponseEntity<MailResponse> sendMail(MultipartFile[] file, String to, String[] cc, String subject, String body);
 
+    String composeEmailBody( );
 }

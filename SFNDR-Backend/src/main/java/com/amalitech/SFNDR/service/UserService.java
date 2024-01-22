@@ -1,12 +1,16 @@
 package com.amalitech.SFNDR.service;
 
+import com.amalitech.SFNDR.dto.Response;
 import com.amalitech.SFNDR.entity.PasswordResetToken;
 import com.amalitech.SFNDR.entity.User;
 import com.amalitech.SFNDR.payload.ChangePasswordRequest;
 import com.amalitech.SFNDR.payload.ForgotPasswordRequest;
+import com.amalitech.SFNDR.repository.UserAccountRepository;
 import com.amalitech.SFNDR.repository.TokenRepository;
 import com.amalitech.SFNDR.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -24,6 +28,7 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class UserService {
+    private final UserAccountRepository accountRepository;
 
     /**
      * The PasswordEncoder for encoding and validating passwords.
@@ -43,8 +48,8 @@ public class UserService {
     /**
      * Changes the password for the currently connected user.
      *
-     * @param request        The ChangePasswordRequest object containing current, new, and confirmation passwords.
-     * @param connectedUser  The Principal object representing the currently connected user.
+     * @param request       The ChangePasswordRequest object containing current, new, and confirmation passwords.
+     * @param connectedUser The Principal object representing the currently connected user.
      * @throws IllegalStateException If the current password is incorrect, new password is invalid, or confirmation password does not match.
      */
     public void changePassword(ChangePasswordRequest request, Principal connectedUser) {
@@ -155,8 +160,8 @@ public class UserService {
     /**
      * Updates the user's password after validating and encoding the new password.
      *
-     * @param user         The User entity for whom the password is updated.
-     * @param newPassword  The new password to be set.
+     * @param user        The User entity for whom the password is updated.
+     * @param newPassword The new password to be set.
      * @throws IllegalArgumentException If the new password does not meet the specified criteria.
      */
     public void updateUserPassword(User user, String newPassword) {

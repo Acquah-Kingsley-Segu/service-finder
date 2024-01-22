@@ -1,9 +1,8 @@
 package com.amalitech.SFNDR.entity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
+import java.util.UUID;
 
 /**
  * Entity class representing user account information.
@@ -22,9 +21,18 @@ public class UserAccount {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
+    @Column(nullable = false)
+    private String uuid;
+
+    @OneToOne(targetEntity = User.class)
+    @JoinColumn(name = "user_id", referencedColumnName = "id")
+    @ToString.Exclude
     private User user;
+
+    @OneToOne(targetEntity = Provider.class)
+    @JoinColumn(name = "provider_details", referencedColumnName = "id")
+    @JsonIgnore
+    private Provider provider;
 
     @Column(nullable = false)
     private boolean isProvider;
@@ -32,5 +40,12 @@ public class UserAccount {
     @Column(nullable = false)
     private Boolean IDVerified;
 
+    public void setIsProvider(boolean isProvider){
+        this.isProvider = isProvider;
+    }
 
+    @PrePersist
+    protected void OnAccountCreate(){
+        this.uuid = UUID.randomUUID().toString().replace("-", "_");
+    }
 }

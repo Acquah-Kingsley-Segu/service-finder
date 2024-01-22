@@ -1,7 +1,11 @@
 package com.amalitech.SFNDR.controller;
 
+import com.amalitech.SFNDR.dto.Response;
 import com.amalitech.SFNDR.dto.UserDto;
 import com.amalitech.SFNDR.entity.User;
+import com.amalitech.SFNDR.entity.enums.ProjectCategories;
+import com.amalitech.SFNDR.entity.enums.ProviderStatus;
+import com.amalitech.SFNDR.payload.ProApplicationDecisionRequest;
 import com.amalitech.SFNDR.service.AdminService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -24,6 +28,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AdminController {
     private final AdminService adminService;
+
     @GetMapping("/users/all")
     public List<User> getAllUsers(
             @RequestParam(required = false) Boolean active,
@@ -129,6 +134,36 @@ public class AdminController {
         }
     }
 
+    @GetMapping("/users/pros")
+    public ResponseEntity<Response> getAllPros(){
+        return adminService.getAllProviders();
+    }
 
+    @GetMapping("/users/pros/search")
+    public ResponseEntity<Response> searchForPros(
+                                                  @RequestParam(required = false) String businessName,
+                                                  @RequestParam(required = false) ProjectCategories category,
+                                                  @RequestParam(required = false) String name){
+        return adminService.searchForPros(businessName, category, name);
+    }
 
+    @GetMapping("/users/pros/search/status")
+    public ResponseEntity<Response> getProsByStatus(@RequestParam(required = true) ProviderStatus value){
+        return adminService.getProsByStatus(value);
+    }
+
+    @GetMapping("/users/pros/review")
+    public ResponseEntity<Response> reviewProApplication(@RequestParam(required = true) String providerUuid){
+        return adminService.reviewProApplication(providerUuid);
+    }
+
+    @PutMapping("/users/pros/review/approve")
+    public ResponseEntity<Response> proApplicationDecision(@RequestBody ProApplicationDecisionRequest adminDecision){
+        return adminService.setProReviewApplicationStatus(adminDecision.getProviderUuid(), adminDecision.getStatus());
+    }
+
+    @PutMapping("/users/pros/suspend")
+    public ResponseEntity<Response> suspendProAccount(@RequestParam String providerUuid){
+        return adminService.suspendPro(providerUuid);
+    }
 }

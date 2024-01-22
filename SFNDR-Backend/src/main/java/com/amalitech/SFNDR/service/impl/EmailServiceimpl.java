@@ -1,6 +1,9 @@
 package com.amalitech.SFNDR.service.impl;
 
 import com.amalitech.SFNDR.dto.MailResponse;
+import com.amalitech.SFNDR.entity.Project;
+import com.amalitech.SFNDR.entity.Provider;
+import com.amalitech.SFNDR.entity.WorkingHour;
 import com.amalitech.SFNDR.exception.MailServiceException;
 import com.amalitech.SFNDR.service.EmailService;
 import com.amalitech.SFNDR.util.GeneralSystemValidation;
@@ -107,11 +110,23 @@ public class EmailServiceimpl implements EmailService {
         }
         catch (IllegalArgumentException ex){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new MailResponse(ex.getMessage(), 400, "BAD REQUEST", "/mail/send"));
-//              throw new IllegalArgumentException(ex.getMessage());
         }
         catch (Exception e) {
             throw new RuntimeException(e);
         }
 
     }
+
+
+    public String composeEmailBody( ) {
+        return "Hello \n\n"
+                + "This is a reminder for your upcoming project:\n\n"
+                + "Project Name: Service Finder Provider" + "\n"
+                + "Project Category: Software Engineering "  + "\n"
+                + "Client On Project: Amalitech " + "\n"
+                + "Please try your best to meet the deadlines." + "\n"
+                + "Thank you!";
+    }
+
+
 }

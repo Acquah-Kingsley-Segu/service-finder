@@ -28,7 +28,7 @@ public class PasswordResetToken {
     /**
      * The randomly generated token value using UUID.
      */
-    private String token = UUID.randomUUID().toString();
+    private String token = UUID.randomUUID().toString().replace("-", "");
 
     /**
      * The user associated with this token.

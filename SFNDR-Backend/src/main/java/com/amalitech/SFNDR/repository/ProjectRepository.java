@@ -51,4 +51,6 @@ public interface ProjectRepository extends JpaRepository<Project, Integer> {
                                 @Param("status") ProjectStatus status,
                                 @Param("category") ProjectCategories category,
                                 @Param("archiveStatus") Boolean archiveStatus);
+
+    List<Project> findByProviderId(int providerId);
 }

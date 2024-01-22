@@ -24,6 +24,11 @@ pipeline {
             steps {
                 withAWS(region: 'eu-west-1',credentials: 'aws-cred') {
                     script {
+                        def gitSha = sh(
+                            script: 'git log -n 1 --pretty=format:"%H"',
+                            returnStdout: true
+                        )
+                        s3FileName = "${s3FileName}-${gitSha}"
                         sh """
                             aws deploy create-deployment \
                             --application-name ${appName} \

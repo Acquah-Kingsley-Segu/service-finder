@@ -7,9 +7,9 @@ import com.amalitech.SFNDR.entity.enums.ProviderStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-
 import java.util.List;
 import java.util.Optional;
+
 /**
  * JPA repository for the Provider entity.
  * Extends JpaRepository for basic CRUD operations.

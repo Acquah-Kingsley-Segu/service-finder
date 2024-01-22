@@ -230,7 +230,7 @@ public class GlobalExceptionHandler {
         ErrorResponse errorResponse = new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), exception.getMessage());
         return ResponseEntity.status(errorResponse.getStatus().getCode()).body(errorResponse);
     }
-
+  
     /**
      * Handles WorkingHourExceptions raised when the providers working hours is not found.
      *

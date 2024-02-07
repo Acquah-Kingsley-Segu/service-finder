@@ -6,12 +6,17 @@ import { Signup } from '../models/interface/signup';
 import { Signin } from '../models/interface/signin';
 import { DataResponse } from '../models/interface/data-response';
 import { ResetPassword } from '../models/interface/reset-password';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  constructor(private _http: HttpClient, private _urls: URLS) {}
+  constructor(
+    private _http: HttpClient,
+    private _urls: URLS,
+    private _route: Router
+  ) {}
 
   signUp(data: Signup): Observable<DataResponse> {
     return this._http.post<DataResponse>(this._urls.register, data);
@@ -34,9 +39,11 @@ export class AuthService {
   }
 
   getToken() {
-    return localStorage.getItem('token');
+    return sessionStorage.getItem('token');
   }
-  loggedIn() {
-    return this.getToken();
+
+  logOut() {
+    sessionStorage.clear();
+    this._route.navigate(['/signin']);
   }
 }

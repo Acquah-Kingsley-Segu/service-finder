@@ -2,14 +2,12 @@ package com.amalitech.SFNDR.service;
 
 import com.amalitech.SFNDR.dto.UserDto;
 import com.amalitech.SFNDR.entity.User;
-//import com.amalitech.SFNDR.mapper.UserMapper;
+import com.amalitech.SFNDR.mapper.UserMapper;
 import com.amalitech.SFNDR.dto.Response;
 import com.amalitech.SFNDR.dto.SuccessResponse;
 import com.amalitech.SFNDR.entity.Provider;
-import com.amalitech.SFNDR.entity.User;
 import com.amalitech.SFNDR.entity.enums.ProjectCategories;
 import com.amalitech.SFNDR.entity.enums.ProviderStatus;
-import com.amalitech.SFNDR.mapper.UserMapper;
 import com.amalitech.SFNDR.repository.ProviderRepository;
 import com.amalitech.SFNDR.repository.ProviderServiceRepository;
 import com.amalitech.SFNDR.repository.UserRepository;
@@ -17,10 +15,6 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Service;
-import com.amalitech.SFNDR.entity.User;
-import com.amalitech.SFNDR.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -34,7 +28,7 @@ import java.util.Optional;
 public class AdminService {
 
     private final UserRepository userRepository;
-
+    private final UserMapper userMapper;
     private final ProviderRepository providerRepository;
     private final ProviderServiceRepository serviceRepository;
     private final EmailService emailService;
@@ -88,18 +82,18 @@ public class AdminService {
      * @return The updated UserDto after the operation.
      * @throws RuntimeException if the user is not found or updatedUserDto is null.
      */
-//    public UserDto updateUser(Integer userId, UserDto updatedUserDto) {
-//        Optional<User> userOptional = userRepository.findById(userId);
-//
-//        if (userOptional.isPresent() && updatedUserDto != null) {
-//            User existingUser = userOptional.get();
-//            userMapper.updateUserFromDto(updatedUserDto, existingUser);
-//            userRepository.save(existingUser);
-//            return userMapper.toDto(existingUser);
-//        } else {
-//            throw new RuntimeException("User not found or updatedUserDto is null");
-//        }
-//    }
+    public UserDto updateUser(Integer userId, UserDto updatedUserDto) {
+        Optional<User> userOptional = userRepository.findById(userId);
+
+        if (userOptional.isPresent() && updatedUserDto != null) {
+            User existingUser = userOptional.get();
+            userMapper.updateUserFromDto(updatedUserDto, existingUser);
+            userRepository.save(existingUser);
+            return userMapper.toDto(existingUser);
+        } else {
+            throw new RuntimeException("User not found or updatedUserDto is null");
+        }
+    }
 
     /**
      * Activates a user account.

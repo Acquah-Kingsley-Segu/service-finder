@@ -10,13 +10,14 @@ import { AuthService } from '../../../core/services/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { Images } from '../../../core/models/classes/images';
 import { Data } from '../../../core/models/classes/data';
+import { LoaderComponent } from '../../../shared/reusableComponents/loader/loader.component';
 
 @Component({
   selector: 'app-signup',
   standalone: true,
-  imports: [RouterLink, ReactiveFormsModule],
   templateUrl: './signup.component.html',
   styleUrl: './signup.component.css',
+  imports: [RouterLink, ReactiveFormsModule, LoaderComponent],
 })
 export class SignupComponent {
   // Signin Images
@@ -24,9 +25,10 @@ export class SignupComponent {
   facabookImg: string = this._image.facabookImg;
   mainLogo: String = this._image.mainLogo;
   signUpImg: string = this._image.signUpImg;
-
+  loader: boolean = false;
   // Getting form value and making them required
   signUpDetails: FormGroup;
+
   constructor(
     private _fb: FormBuilder,
     private _authService: AuthService,
@@ -67,23 +69,27 @@ export class SignupComponent {
         this.signUpDetails.value.password ==
         this.signUpDetails.value.confirmPassword
       ) {
-        this._authService.signUp(this.signUpDetails.value).subscribe({
-          next: (res) => {
-            if (res) {
-              const token = res.response.data.token;
-              this.toastr.success(
-                this._data.thankYouCheckMail,
-                this._data.verifyYourMail
-              );
-              sessionStorage.setItem('token', token);
-              this._router.navigate(['/signin']);
-              this.signUpDetails.reset();
-            }
-          },
-          error: (err) => {
-            this.toastr.error(err.error.error);
-          },
-        });
+        this.loader = true;
+        setTimeout(() => {
+          this.loader = false;
+          this._authService.signUp(this.signUpDetails.value).subscribe({
+            next: (res) => {
+              if (res) {
+                const token = res.data.token;
+                this.toastr.success(
+                  this._data.thankYouCheckMail,
+                  this._data.verifyYourMail
+                );
+                sessionStorage.setItem('token', token);
+                this._router.navigate(['/signin']);
+                this.signUpDetails.reset();
+              }
+            },
+            error: (err) => {
+              this.toastr.error(err.error.status.message.error);
+            },
+          });
+        }, 3000);
       } else {
         this.toastr.error(
           this._data.checkPassword,

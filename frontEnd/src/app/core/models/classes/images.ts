@@ -25,7 +25,6 @@ export class Images {
   rightArrow: string =
     'https://plagiarism-media.s3.eu-west-1.amazonaws.com/arrow%20right.png';
 
-
   // Auth Images
   googleImg: string =
     'https://plagiarism-media.s3.eu-west-1.amazonaws.com/google.png';
@@ -35,4 +34,23 @@ export class Images {
   signUpImg: string =
     'https://plagiarism-media.s3.eu-west-1.amazonaws.com/signup.png';
 
+  // Icons
+  menuBurger: string =
+    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/menu-burger.png';
+  notificationPurple: string =
+    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/notificationPurple.png';
+  menuPurle: string =
+    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/menuPurple.png';
+
+  profileImg: string =
+    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/profileImg.png';
+
+  dashboard2: string =
+    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/dashboard2.png';
+
+  servicePage: string =
+    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/servicePage.png';
+
+  logout: string =
+    'https://plagiarism-media.s3.eu-west-1.amazonaws.com/logout.png';
 }

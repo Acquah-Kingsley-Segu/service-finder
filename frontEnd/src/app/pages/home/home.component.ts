@@ -1,14 +1,11 @@
-import { Component} from '@angular/core';
+import { Component } from '@angular/core';
 import { NavbarComponent } from '../../shared/reusableComponents/navbar/navbar.component';
 import { ServiceItemComponent } from '../../shared/reusableComponents/service-item/service-item.component';
-import {
-  ReactiveFormsModule,
-  FormBuilder,
-  FormGroup,
-} from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
 import { Images } from '../../core/models/classes/images';
 import { FaqItemComponent } from '../../shared/reusableComponents/faq-item/faq-item.component';
 import { CarouselComponent } from '../../shared/reusableComponents/carousel/carousel.component';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-home',
@@ -43,7 +40,11 @@ export class HomeComponent {
   // Getting form values
   heroSearch!: FormGroup;
 
-  constructor(private fb: FormBuilder, private _images: Images) {
+  constructor(
+    private fb: FormBuilder,
+    private _images: Images,
+    private _authService: AuthService
+  ) {
     this.heroSearch = this.fb.group({
       search: [''],
     });
@@ -54,5 +55,9 @@ export class HomeComponent {
     if (this.heroSearch.valid) {
       // put login here
     }
+  }
+
+  isLoggedIn(): boolean {
+    return !!this._authService.getToken();
   }
 }

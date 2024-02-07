@@ -10,6 +10,11 @@
     <div class="signupInput w-[100%] flex-col p-[50px] lg:ps-[150px] md:w-1/2">
       <h2 class="text-[25px] md:text-[30px] font-semibold">Create Account</h2>
       <p class="text-grey">Get started with the best service provider</p>
+      @if(loader){
+      <div class="w-full flex justify-center mt-[20px]">
+        <app-loader />
+      </div>
+      }
       <form [formGroup]="signUpDetails" (submit)="signUp()" class="mt-[30px]">
         <div class="">
           <label
@@ -133,6 +138,8 @@
         <button
           class="w-full h-[40px] bg-primPurple rounded-[5px] text-[14px] md:text-[15px] font-medium text-white mt-5 p-1.5"
           type="submit"
+          [class.bg-lightPurple]="signUpDetails.invalid"
+          [class.bg-primPurple]="signUpDetails.valid"
           [disabled]="signUpDetails.invalid"
         >
           Create Account

@@ -10,7 +10,7 @@ pipeline {
     stages {
         stage('Prepare to Deploy') {
             when {
-                branch 'main'
+                branch 'staging'
             }
             steps {
                 prepareToDeploy(s3FileName: s3FileName, appName: appName, bucketName: bucketName)
@@ -19,7 +19,7 @@ pipeline {
 
         stage('Deploy to Testing') {
             when {
-                branch 'main'
+                branch 'staging'
             }
             steps {
                 withAWS(region: 'eu-west-1',credentials: 'aws-cred') {
